@@ -398,7 +398,7 @@ S("portrait", img="dantes", title="Dantès un d’Anthès? Sakritība.",
   notes="Dimā krieviski gandrīz neprata: Puškinu viņš pārcēla no citu sagatavotiem parindeņiem. Sašas nāves maska glabājas muzejā Moikas krastmalā 12.")
 
 S("word", text="Katrs fakts bija patiess.\nNepatiesa bija tikai saikne starp tiem.",
-  sub="Tā top jebkura laba sazvērestības teorija.", dark=True, notes=ORIG[27])
+  dark=True, notes="Šeit pasaki skaļi: tā top jebkura laba sazvērestības teorija. " + ORIG[27])
 
 S("word", text="Sašam tas patiktu.\nAbiem Sašām.", sub="Paldies!",
   notes="Ja paliek laiks, vēl viena strofa no „Ruslana un Ludmilas”.")
