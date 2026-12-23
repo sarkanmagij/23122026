@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aleksandrs Sergejevičs Puškins. Dzīve un daiļrade</title>
+<meta name="description" content="Satīriska prezentācija: vai Puškins 1837. gadā tikai izlikās miris un kļuva par Aleksandru Dimā?">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Aleksandrs Sergejevičs Puškins. Dzīve un daiļrade">
+<meta property="og:description" content="Katrs fakts ir patiess. Nepatiesa ir tikai saikne starp tiem.">
+<meta property="og:image" content="img/kiprensky.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231B1A17'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23F4EFE6' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Fonti: Newsreader un Familjen Grotesk, SIL Open Font License (fonts/OFL.txt) */
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-wght-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url(fonts/newsreader-latin-ext-wght-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/familjen-grotesk-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/familjen-grotesk-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{--paper:#F4EFE6;--ink:#1B1A17;--red:#8C2F2B;--muted:#5F574C;--line:#D8CDB8;--serif:"Newsreader",Georgia,serif;--sans:"Familjen Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0d0c0b;overflow:hidden}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{position:fixed;inset:0;display:grid;place-items:center}
+.deck{position:relative;width:1600px;height:900px;transform-origin:center;flex:none}
+.slide{position:absolute;inset:0;background:var(--paper);color:var(--ink);padding:72px 88px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+@media (prefers-reduced-motion:reduce){.slide,.slide.on{transition:none}}
+.slide.dark{background:var(--ink);color:var(--paper)}
+.slide img{display:block;max-width:100%}
+h1,h2{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.012em;line-height:1.04;text-wrap:balance}
+.slide p{margin:0;font-size:31px;line-height:1.36;text-wrap:pretty}
+.slide p+p{margin-top:.5em}
+.cap{position:absolute;left:88px;bottom:30px;font-size:17px!important;color:var(--muted);line-height:1.2!important}
+.dark .cap{color:#A89F8E}
+.notes{display:none}
+
+/* titulslaids un salons: liels darbs zemu pa kreisi, mazs augšā pa labi, virsraksts pie mazā */
+.s-title,.s-salon{display:grid;grid-template-columns:7fr 1fr 6fr;grid-template-rows:auto 1fr auto;grid-template-areas:"work . other" "work . title" "work . context";column-gap:20px;row-gap:28px;padding-bottom:84px}
+.s-title .work,.s-salon .work{grid-area:work;align-self:end}
+.s-title .work img,.s-salon .work img{max-height:690px;width:auto;margin-right:auto;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.s-title .other,.s-salon .other{grid-area:other;justify-self:end}
+.s-title .other img,.s-salon .other img{max-height:300px;width:auto}
+.s-title .title{grid-area:title;align-self:end;font-size:92px}
+.s-salon .title{grid-area:title;align-self:end;font-size:62px}
+.s-title .context,.s-salon .context{grid-area:context;max-width:26ch;font-size:30px}
+.s-title .by{margin-top:1.2em!important;font-size:24px!important;color:var(--muted)}
+.s-salon .context p{font-size:29px}
+
+/* liels skaitlis */
+.s-number{display:flex;flex-direction:column;justify-content:center;padding-left:120px}
+.s-number .num{font-family:var(--serif);font-size:250px;line-height:.9;color:var(--red);letter-spacing:-.03em;white-space:nowrap}
+.s-number .txt{margin-top:36px;max-width:24ch;font-size:42px}
+.s-number .txt p{font-size:42px;line-height:1.25}
+.s-number .txt p+p{color:var(--muted)}
+.s-number.has-pic{padding-right:640px}
+.s-number .pic{position:absolute;right:120px;top:90px;bottom:110px;width:440px;display:flex;align-items:center;justify-content:center}
+.s-number .pic img{max-height:100%;width:auto}
+
+/* portrets: bilde pa kreisi, teksts pa labi */
+.s-portrait{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:80px;align-items:center;padding-bottom:90px}
+.s-portrait .pic{height:720px;display:flex;align-items:center;justify-content:center}
+.s-portrait .pic img{max-height:100%;width:auto;max-width:100%}
+.s-portrait h2{font-size:64px;margin-bottom:28px}
+.s-portrait .txt{font-size:31px}.s-portrait .txt p{max-width:26ch}
+
+/* pilna bilde ar teksta stūri */
+.s-full .bleed{position:absolute;inset:0}
+.s-full .bleed img{width:100%;height:100%;object-fit:cover}
+.s-full .panel{position:absolute;left:0;bottom:0;max-width:760px;background:var(--paper);color:var(--ink);padding:44px 56px 76px 88px}
+.s-full.dark .panel{background:var(--ink);color:var(--paper)}
+.s-full .panel.right{left:auto;right:0;padding:44px 88px 76px 56px}
+.s-full .panel h2{font-size:56px;margin-bottom:20px}
+.s-full .panel p{font-size:28px}
+.s-full .cap{z-index:2}
+.s-full.fit-contain{display:grid;grid-template-columns:520px 1fr;gap:56px;align-items:center}
+.s-full.fit-contain .bleed{position:static;height:756px;grid-column:2;grid-row:1}
+.s-full.fit-contain .bleed img{object-fit:contain}
+.s-full.fit-contain .panel{position:static;grid-column:1;grid-row:1;background:none;padding:0;max-width:none}
+
+
+/* vārdi */
+.s-word{display:flex;flex-direction:column;justify-content:center;padding-left:140px;padding-right:180px}
+.s-word .big p{font-family:var(--serif);font-size:104px;line-height:1.05;letter-spacing:-.015em}
+.s-word .big p+p{margin-top:.15em}
+.s-word .sub{margin-top:48px!important;font-size:34px!important;color:var(--muted)}
+.s-word.dark .sub{color:#B9AD96}
+
+/* galerija un pāris */
+.s-gallery h2,.s-chart h2,.s-chain h2,.s-list h2{font-size:60px}
+.s-gallery .row{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:44px;align-items:end}
+.s-gallery figure{margin:0}
+.s-gallery img{height:540px;width:100%;object-fit:cover;object-position:50% 18%}
+.s-gallery figcaption,.s-pair figcaption,.chain figcaption{margin-top:16px;font-size:26px;line-height:1.25}
+.s-gallery figcaption b,.chain figcaption b{display:block;font-weight:600}
+.s-gallery figcaption span,.chain figcaption span{color:var(--muted)}
+.s-pair{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:center;padding-bottom:84px}
+.s-pair h2{font-size:62px}
+.s-pair .lede{margin-top:28px;max-width:22ch;font-size:31px}
+.s-pair .duo{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:end}
+.s-pair figure{margin:0}
+.s-pair img{height:640px;width:100%;object-fit:cover;object-position:50% 20%}
+
+/* grafiki */
+.s-chart{display:flex;flex-direction:column}
+.s-chart .svg{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 0 8px}
+.s-chart svg{width:100%;height:auto;max-height:600px;overflow:visible}
+.s-chart .note{font-size:27px!important;color:var(--muted);max-width:60ch}
+svg text{font-family:var(--sans);fill:var(--ink)}
+svg .t-lab{font-size:30px;font-weight:600}
+svg .t-val{font-size:30px}
+svg .t-small{font-size:24px}
+svg .t-axis{font-size:22px;fill:var(--muted)}
+svg .t-red{font-size:26px;fill:var(--red);font-weight:600}
+svg .t-head{font-family:var(--serif);font-size:46px}
+svg .t-mid{font-family:var(--serif);font-size:34px}
+svg .t-year{font-family:var(--serif);font-size:48px;fill:var(--red)}
+
+/* ķēde */
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:48px;margin-top:80px;position:relative}
+.chain::before{content:"";position:absolute;left:12%;right:12%;top:150px;height:3px;background:var(--red)}
+.chain figure{margin:0;text-align:center;position:relative}
+.chain img{width:300px;height:300px;border-radius:50%;object-fit:cover;object-position:50% 15%;margin:0 auto;border:6px solid var(--paper);outline:3px solid var(--red)}
+.chain figcaption{font-size:28px}
+
+/* saraksts */
+.s-list .facts{list-style:none;margin:56px 0 40px;padding:0;max-width:1100px}
+.s-list .facts li{display:flex;justify-content:space-between;gap:40px;border-top:2px solid var(--line);padding:24px 0;font-size:38px}
+.s-list .facts li:last-child{border-bottom:2px solid var(--line)}
+.s-list .facts b{font-family:var(--serif);font-weight:400;color:var(--red)}
+.s-list .note{font-size:26px!important;color:var(--muted)}
+
+/* avoti */
+.s-credits h2{font-size:52px}
+.s-credits .lede-s{font-size:24px!important;margin:16px 0 24px!important;max-width:80ch;color:var(--muted)}
+.s-credits .credits{columns:2;column-gap:48px;margin:0;padding:0;list-style:none;font-size:14px;line-height:1.35}
+.s-credits .credits li{break-inside:avoid;margin-bottom:6px}
+.s-credits i{color:var(--muted);font-style:normal}
+
+/* vadība */
+.progress{position:fixed;left:0;bottom:0;height:4px;background:var(--red);transition:width .3s;z-index:5}
+.count{position:fixed;right:16px;bottom:12px;font:14px var(--sans);color:#8a8070;z-index:5;opacity:0;transition:opacity .3s}
+body.ui .count{opacity:1}
+.notes-panel{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:rgba(13,12,11,.94);color:#F4EFE6;font:20px/1.45 var(--sans);padding:18px 28px 26px;z-index:6;display:none}
+body.show-notes .notes-panel{display:block}
+.notes-panel b{color:#D9A441;font-weight:600;margin-right:8px}
+.help{position:fixed;top:14px;right:16px;font:14px var(--sans);color:#8a8070;z-index:5;opacity:0;transition:opacity .3s;text-align:right}
+body.ui .help{opacity:1}
+</style>
+</head>
+<body>
+<div class="stage"><div class="deck" id="deck">
+<section class="slide s-title" id="s1" data-n="1" aria-label="Slaids 1"><div class="work"><img src="img/kiprensky.jpg" width="1209" height="1400" alt="Puškina portrets" class="" loading="eager" decoding="async"></div>
+<div class="other"><img src="img/ruslan_cover.jpg" width="457" height="720" alt="Ruslans un Ludmila" class="" loading="eager" decoding="async"></div>
+<h1 class="title">Aleksandrs Sergejevičs Puškins</h1><div class="context"><p>Dzīve un daiļrade. 1799–1837.</p><p class="by">Igors Uhaņs · 2026. gada 23. decembris</p></div><p class="cap">O. Kiprenskis, 1827</p><aside class="notes">Akmens seja. Akadēmisks tonis. Deklamēt „Ruslanu un Ludmilu” krieviski, it kā šī būtu literatūras stunda. Zāle vēl neko nenojauš.</aside></section>
+<section class="slide s-number has-pic" id="s2" data-n="2" aria-label="Slaids 2"><div class="num">20</div><div class="txt"><p>gadu vecumā viņš pabeidz „Ruslanu un Ludmilu”.</p><p>Ko 20 gados izdarīji tu? Tieši tā. Turpinām.</p></div><div class="pic"><img src="img/ruslan_cover.jpg" width="457" height="720" alt="" class="" loading="lazy" decoding="async"></div><p class="cap">Pirmā izdevuma titullapa, 1820</p><aside class="notes">Pirmā plaisa nopietnībā. Grāmata iznāk 1820. gada augustā, kad autors jau ir izsūtīts no galvaspilsētas.</aside></section>
+<section class="slide s-portrait" id="s3" data-n="3" aria-label="Slaids 3"><div class="pic"><img src="img/tropinin.jpg" width="1287" height="1400" alt="Draugiem vienkārši Saša" class="" loading="lazy" decoding="async"></div><div class="txt"><h2>Draugiem vienkārši Saša</h2><p>Dzimis 1799. gadā Maskavā. Dzimšanas dienas viņam ir divas: pēc vecā stila 26. maijā, pēc jaunā 6. jūnijā.</p></div><p class="cap">V. Tropiņins, 1827</p><aside class="notes">No šī slaida viņš ir Saša. Pirmā publikācija: dzejolis „Draugam dzejniekam”, 1814. gads. Sprogaini mati, mazs augums, mute bez bremzēm. Pirmā publikācija 15 gados. Mēs tajā vecumā rakstījām statusus.</aside></section>
+<section class="slide s-full fit-cover" id="s4" data-n="4" aria-label="Slaids 4"><div class="bleed"><img src="img/lyceum.jpg" width="1400" height="1065" alt="Carskoje Selo licejs, 1811–1817" class="" loading="lazy" decoding="async"></div><div class="panel left"><h2>Carskoje Selo licejs, 1811–1817</h2><p>Impērijas elites inkubators. Iesauka licejā: „Francūzis”. Atcerieties šo.</p></div><p class="cap">Licejs 1820. gados</p><aside class="notes">Franciski Saša runā kopš bērnības, licejā iesauka „Francūzis”. Tas vēl noderēs.</aside></section>
+<section class="slide s-portrait" id="s5" data-n="5" aria-label="Slaids 5"><div class="pic"><img src="img/gannibal.jpg" width="933" height="1400" alt="Vecvectēvs Ābrams Hanibals" class="" loading="lazy" decoding="async"></div><div class="txt"><h2>Vecvectēvs Ābrams Hanibals</h2><p>Dzimis Āfrikā, bērnībā atvests uz Krieviju pie Pētera I. Beidz kā ģenerālanšefs. LinkedIn raudātu.</p></div><p class="cap">A. Hanibala krūšutēls Petrovskā (foto: Ludushka, CC BY-SA 3.0)</p><aside class="notes">Atcerieties šo slaidu: Āfrikas saknes un ģenerālis ģimenē vēl noderēs. Māte Nadežda Hanibala (1775–1836) ir Hanibala mazmeita. Par vecvectēvu Saša sāk romānu „Pētera Lielā moris”. Nepabeidz. Pazīstama sajūta.</aside></section>
+<section class="slide s-word" id="s6" data-n="6" aria-label="Slaids 6"><div class="big"><p>Pēterburga, 1817–1820.</p><p>Darbs ir. Strādāt nav kad.</p></div><aside class="notes">„Zaļo lampu” dibināja Trubeckojs, Jakovs Tolstojs un teātra cienītājs Vsevoložskis, darbojās 1819–1820. 1819. gadā Saša duelējās pat ar liceja draugu Kihelbekeru. Norīkots Ārlietu kolēģijā. „Zaļā lampa”: literatūras pulciņš, oficiāli dzeja, faktiski dzīres ar programmu. 1820. gada maijā Sašu „pārceļ” uz dienvidiem.</aside></section>
+<section class="slide s-number" id="s7" data-n="7" aria-label="Slaids 7"><div class="num">~29 → 0</div><div class="txt"><p>dueļu izaicinājumu, un neviens nogalināts pretinieks.</p><p>Citi krāj markas.</p></div><aside class="notes">Dueļu skaits avotos atšķiras no 15 līdz 29. Nogalināto vai smagi ievainoto pretinieku: 0. Vairāk trokšņa nekā šāvienu. Dantesu viņš izaicina divreiz: pirmo reizi atsauc, otro diemžēl ne.</aside></section>
+<section class="slide s-number" id="s8" data-n="8" aria-label="Slaids 8"><div class="num">Nr. 36</div><div class="txt"><p>Sašas numurs Maskavas policijas kāršu spēlmaņu sarakstā.</p><p>Topā, bet bez medaļas.</p></div><aside class="notes">Pēc kāzām 1831. gadā tēriņi aug, bet no azartspēlēm viņš neatsakās. Kāršu parādiem klāt nāk rēķini no maizniekiem, tirgotājiem un grāmatu tirgoņiem. Šampanieši Kliko, Moē, Aī ir pieminēti „Oņeginā”: produktu izvietošana 1820. gados.</aside></section>
+<section class="slide s-full fit-contain" id="s9" data-n="9" aria-label="Slaids 9"><div class="bleed"><img src="img/map_pushkin.jpg" width="1600" height="900" alt="Visur, tikai ne Parīzē" class="" loading="lazy" decoding="async"></div><div class="panel left"><h2>Visur, tikai ne Parīzē</h2><p>Kišiņeva, Odesa, Mihailovska. Vienīgā reize aiz robežas: Arzruma, 1829. Bez atļaujas, protams.</p></div><p class="cap">Shematiska karte, mērogs aptuvens</p><aside class="notes">Boldina: 1830. gada rudens holēras karantīnā. Orenburga: 1833. gadā vāca materiālus par Pugačovu. Tālāk par Arzrumu viņš dzīvē nav ticis. Parīzi viņš lūdza vairākkārt. Cars teica „nē”.</aside></section>
+<section class="slide s-portrait" id="s10" data-n="10" aria-label="Slaids 10"><div class="pic"><img src="img/nicholas.jpg" width="1063" height="1400" alt="Kopš 1826. gada viņa cenzors ir pats cars" class="" loading="lazy" decoding="async"></div><div class="txt"><h2>Kopš 1826. gada viņa cenzors ir pats cars</h2><p>Nikolajs I. Mikromenedžments, 19. gadsimts.</p></div><p class="cap">G. fon Botmans, Nikolajs I</p><aside class="notes">1833. gadā Saša saņem kambarjunkura pakāpi, ko parasti dod jaunekļiem. Sašam ir 34. Viņš ir sajūsmā. Nē. Uz ārzemēm viņu neizlaiž ne reizi.</aside></section>
+<section class="slide s-number" id="s11" data-n="11" aria-label="Slaids 11"><div class="num">~140 000</div><div class="txt"><p>rubļu parāds nāves brīdī.</p><p>Paturiet prātā.</p></div><aside class="notes">Parāds: 43 333 rubļi valsts kasei un līdz 100 000 privātpersonām. Tātad: grib uz Eiropu, nevar aizbraukt, ir parādos un uzraudzībā.</aside></section>
+<section class="slide s-word" id="s12" data-n="12" aria-label="Slaids 12"><div class="big"><p>Ģimenes drāma</p></div><p class="sub">jeb kā sabojāt Ziemassvētku vakariņas</p><aside class="notes"></aside></section>
+<section class="slide s-gallery" id="s13" data-n="13" aria-label="Slaids 13"><h2>Saša šaujas ar savu svaini</h2><div class="row"><figure><img src="img/natalia.jpg" width="1124" height="1400" alt="Natālija" class="" loading="lazy" decoding="async"><figcaption><b>Natālija</b><span>sieva, kopš 1831</span></figcaption></figure><figure><img src="img/dantes.jpg" width="1021" height="1400" alt="Žoržs Dantess" class="" loading="lazy" decoding="async"><figcaption><b>Žoržs Dantess</b><span>čoms, vēlāk svainis</span></figcaption></figure><figure><img src="img/ekaterina.jpg" width="1253" height="1400" alt="Jekaterina" class="" loading="lazy" decoding="async"><figcaption><b>Jekaterina</b><span>sievasmāsa, no 1837. gada Dantesa sieva</span></figcaption></figure></div><p class="cap">A. Brjullovs; nezināms autors; L. Sabatjē</p><aside class="notes">Dantess, Nīderlandes sūtņa Hekerna adoptētais dēls, atklāti aplidoja Natāliju, pēc tam apprecēja viņas māsu. Jekaterina nomira 1843. gadā pēc ceturtā bērna piedzimšanas. Žoržs Dantess (1812–1895): franču virsnieks krievu dienestā, Nīderlandes sūtņa Hekerna adoptētais dēls. Pēc dueļa izraidīts no Krievijas, vēlāk Francijas senators. Puškinam 37 gadi.</aside></section>
+<section class="slide s-chart" id="s14" data-n="14" aria-label="Slaids 14"><h2>Kā sabojāt janvāri piecos soļos</h2><div class="svg"><svg viewBox="0 0 1300 320" role="img" aria-label="Notikumi no 1836. gada novembra līdz 1837. gada janvārim"><line x1="40" y1="130" x2="1260" y2="130" stroke="#1B1A17" stroke-width="3"/><circle cx="110" cy="130" r="11" fill="#1B1A17"/><text x="110" y="86" text-anchor="middle" class="t-lab">4. nov. 1836</text><text x="110" y="190" text-anchor="middle" class="t-small">Anonīms „ragneša</text><text x="110" y="226" text-anchor="middle" class="t-small">diploms”</text><circle cx="380" cy="130" r="11" fill="#1B1A17"/><text x="380" y="86" text-anchor="middle" class="t-lab">10. janv.</text><text x="380" y="190" text-anchor="middle" class="t-small">Dantess apprec</text><text x="380" y="226" text-anchor="middle" class="t-small">Sašas sievasmāsu</text><circle cx="650" cy="130" r="11" fill="#1B1A17"/><text x="650" y="86" text-anchor="middle" class="t-lab">26. janv.</text><text x="650" y="190" text-anchor="middle" class="t-small">Saša raksta</text><text x="650" y="226" text-anchor="middle" class="t-small">Hekernam. Ne</text><text x="650" y="262" text-anchor="middle" class="t-small">laipni</text><circle cx="920" cy="130" r="17" fill="#8C2F2B"/><text x="920" y="86" text-anchor="middle" class="t-lab">27. janv., ~17.00</text><text x="920" y="190" text-anchor="middle" class="t-small">Melnā upīte</text><circle cx="1190" cy="130" r="17" fill="#8C2F2B"/><text x="1190" y="86" text-anchor="middle" class="t-lab">29. janv., 14.45</text><text x="1190" y="190" text-anchor="middle" class="t-small">Saša mirst</text></svg></div><p class="note">Datumi pēc vecā stila. Pēc jaunā: duelis 8. februārī, nāve 10. februārī.</p><aside class="notes">Katrs drīkst iet līdz savai barjerai un šaut jebkurā brīdī. Dantess izšauj pirmais. Puškins šauj guļus, atbalstījies uz kreisās rokas, un trāpa Dantesam rokā.</aside></section>
+<section class="slide s-full fit-cover" id="s15" data-n="15" aria-label="Slaids 15"><div class="bleed"><img src="img/duel_19c.jpg" width="713" height="518" alt="27. janvāris, ap 17.00. Melnā upīte." class="" loading="lazy" decoding="async"></div><div class="panel left"><h2>27. janvāris, ap 17.00. Melnā upīte.</h2><p>Dantess šauj pirmais. Saša no zemes trāpa viņam rokā.</p></div><p class="cap">A. Volkovs, 19. gs.</p><aside class="notes">Sekundanti: Konstantīns Danzass un vikonts d’Aršiaks. Krītot pistolē iebirst sniegs, Danzass pasniedz rezerves.</aside></section>
+<section class="slide s-full fit-contain" id="s16" data-n="16" aria-label="Slaids 16"><div class="bleed"><img src="img/duel_plan.jpg" width="1600" height="900" alt="Noteikumi rakstiski, kā pieklājas" class="" loading="lazy" decoding="async"></div><div class="panel left"><h2>Noteikumi rakstiski, kā pieklājas</h2><p>20 soļi, barjeras. Saša pirms tam gaida konditorejā. Jā, konditorejā.</p></div><p class="cap">Shēma</p><aside class="notes">Noteikumus sekundanti pieraksta ap 14.30. Laiks: „piektā stunda”. Vieta: aiz Komandanta vasarnīcas.</aside></section>
+<section class="slide s-number" id="s17" data-n="17" aria-label="Slaids 17"><div class="num">46 h</div><div class="txt"><p>no šāviena līdz nāvei.</p><p>Paspēj atvadīties un apmainīties zīmītēm ar caru.</p></div><aside class="notes">Mirstot Puškins lūdz caram piedošanu par dueli; cars piedod un apsola parūpēties par ģimeni. Dantesam atņem pakāpes un izraida no Krievijas. Sazvērestības jautājums: kāpēc cars tik dāsni maksā par cilvēku, kuru neieredzēja? Konspirologi (Poperečnijs) jautā: kurš ar lodi vēderā divas dienas raksta zīmītes?</aside></section>
+<section class="slide s-chart" id="s18" data-n="18" aria-label="Slaids 18"><h2>Cars, kurš viņu cenzēja, samaksā visu</h2><div class="svg"><svg viewBox="0 0 1300 340" role="img" aria-label="Cara izmaksas pēc Puškina nāves"><text x="332" y="66" text-anchor="end" class="t-lab">Parādi, ko nomaksā cars</text><rect x="360" y="28" width="720" height="60" fill="#8C2F2B"/><text x="384" y="68" class="t-val" fill="#F4EFE6">~140 000 rubļu, vienreiz</text><text x="332" y="176" text-anchor="end" class="t-lab">Pensija atraitnei</text><rect x="360" y="138" width="26" height="60" fill="#5F574C"/><text x="406" y="178" class="t-val">5 000 rubļu gadā</text><text x="332" y="286" text-anchor="end" class="t-lab">Pensija katram dēlam</text><rect x="360" y="248" width="8" height="60" fill="#5F574C"/><text x="388" y="288" class="t-val">1 500 rubļu gadā</text></svg></div><p class="note">Arī darbus izdod uz valsts rēķina. Dzīvam Sašam tādas paketes nebija.</p><aside class="notes">Sekundants Danzass par draudzību dabū 2 mēnešus Pētera un Pāvila cietoksnī. Dantesam atņem pakāpes un izraida no Krievijas.</aside></section>
+<section class="slide s-word dark" id="s19" data-n="19" aria-label="Slaids 19"><div class="big"><p>Un tad sākas dīvainības.</p></div><aside class="notes"></aside></section>
+<section class="slide s-full fit-cover" id="s20" data-n="20" aria-label="Slaids 20"><div class="bleed"><img src="img/moika.jpg" width="1400" height="928" alt="Bēres maina adresi" class="" loading="lazy" decoding="async"></div><div class="panel left"><h2>Bēres maina adresi</h2><p>Ielūgumos Īzaka katedrāle. Zārku naktī aizved uz mazo Staļļu baznīcu. Ieeja ar biļetēm, kā koncertā.</p></div><p class="cap">Moikas krastmala 12 (foto: Florstein, CC BY-SA 4.0)</p><aside class="notes">Rīkojumu par slepenu pārvešanu dod Nikolajs I. Oficiālais iemesls: bailes no nemieriem.</aside></section>
+<section class="slide s-full fit-cover" id="s21" data-n="21" aria-label="Slaids 21"><div class="bleed"><img src="img/grave.jpg" width="1400" height="933" alt="Naktī, aiznaglotā kastē, ~400 km" class="" loading="lazy" decoding="async"></div><div class="panel left"><h2>Naktī, aiznaglotā kastē, ~400 km</h2><p>Apglabā 6. februāra rītausmā Svjatogorskas klosterī. Sieva nepiedalās. Nekā aizdomīga.</p></div><p class="cap">Puškina kaps (foto: Alexxx1979, CC BY-SA 4.0)</p><aside class="notes">Zārku pavadīja Aleksandrs Turgeņevs, Puškina sulainis Ņikita Kozlovs un žandarms. Datumi pēc vecā stila. Sazvērestības cienītājam šis ir zelts: tukšs zārks, steiga, minimāls liecinieku skaits.</aside></section>
+<section class="slide s-salon" id="s22" data-n="22" aria-label="Slaids 22"><div class="work"><img src="img/repin_onegin.jpg" width="1400" height="1053" alt="Pat dekorācijas nenomainīja" class="" loading="lazy" decoding="async"></div><div class="other"><img src="img/ruslan_cover.jpg" width="457" height="720" alt="Ruslans un Ludmila" class="" loading="lazy" decoding="async"></div>
+<h2 class="title">Pat dekorācijas nenomainīja</h2><div class="context"><p>1828: „Oņegina” 6. nodaļā dzejnieks krīt duelī. Ziema, sniegs, greizsirdība.</p><p>1837: tas pats.</p></div><p class="cap">I. Repins, „Oņegina un Ļenska duelis”, 1899</p><aside class="notes">Ļenskis izaicina Oņeginu, jo tas vārda dienas ballē dejo ar Olgu. Scenārijs gatavs, atlika tikai nospēlēt. Starp abiem notikumiem ir astoņi gadi un desmit mēneši.</aside></section>
+<section class="slide s-full dark fit-contain" id="s23" data-n="23" aria-label="Slaids 23"><div class="bleed"><img src="img/deathmask.jpg" width="640" height="480" alt="Ja nu Saša nenomira?" class="" loading="lazy" decoding="async"></div><div class="panel left"><h2>Ja nu Saša nenomira?</h2></div><p class="cap">Puškina nāves maska</p><aside class="notes">Šeit pirmo reizi skaļi pateikt hipotēzi: ja nu Saša nenomira? Pauze. Nākamais slaids.</aside></section>
+<section class="slide s-list" id="s24" data-n="24" aria-label="Slaids 24"><h2>Ja tā bija izrāde, Saša ir ģēnijs</h2><ul class="facts"><li><span>Parādi</span><b>nomaksā cars</b></li><li><span>Ģimene</span><b>saņem pensiju</b></li><li><span>Cenzors un uzraudzība</span><b>beidzas vienā dienā</b></li><li><span>Eiropa</span><b>beidzot vaļā</b></li></ul><p class="note">Katra rinda ir dokumentēts fakts. Virsraksts ir pieņēmums. Mēs tikai uzdodam jautājumus.</p><aside class="notes">Lielais pagrieziens. Līdz šim zāle domāja, ka klausās lekciju par Puškinu.</aside></section>
+<section class="slide s-full dark fit-cover" id="s25" data-n="25" aria-label="Slaids 25"><div class="bleed"><img src="img/dumas_nadar.jpg" width="1062" height="1400" alt="Tikmēr Parīzē…" class="" loading="lazy" decoding="async"></div><div class="panel right"><h2>Tikmēr Parīzē…</h2><p>Arī Aleksandrs. Arī sprogains. Arī parādos.</p></div><p class="cap">Nadārs, 1855</p><aside class="notes">Dimā mirst 1870. gada 5. decembrī, 68 gadu vecumā. Jautājums zālei: vai viens cilvēks var uzrakstīt tūkstoš sējumu? Atbilde būs beigās.</aside></section>
+<section class="slide s-pair" id="s26" data-n="26" aria-label="Slaids 26"><div class="head"><h2>Noskuj bakenbārdas. Uzaudzē ūsas.</h2></div><div class="duo">
+<figure><img src="img/tropinin.jpg" width="1287" height="1400" alt="Puškins, 1827" class="" loading="lazy" decoding="async"><figcaption>Puškins, 1827</figcaption></figure>
+<figure><img src="img/dumas_young.jpg" width="1098" height="1400" alt="Dimā, 1829" class="" loading="lazy" decoding="async"><figcaption>Dimā, 1829</figcaption></figure></div><p class="cap">V. Tropiņins; A. Devērija</p><aside class="notes">Poperečnija versija: Puškins vienkārši nodzina bakenbārdas un uzaudzēja ūsas. Fotogrāfiju nav, pirkstu nospiedumu nav, kurš pārbaudīs?</aside></section>
+<section class="slide s-chart" id="s27" data-n="27" aria-label="Slaids 27"><h2>Vai nu ģēnijs, vai viņu ir vairāki</h2><div class="svg"><svg viewBox="0 0 1300 360" role="img" aria-label="Sējumu skaits: Puškins 16, Dimā līdz 1000"><text x="0" y="52" class="t-lab">Puškins</text><rect x="0" y="70" width="20" height="76" fill="#1B1A17"/><text x="44" y="120" class="t-val">16 sējumi: pilnais akadēmiskais izdevums</text><text x="0" y="212" class="t-lab">Dimā</text><rect x="0" y="230" width="1240" height="76" fill="#8C2F2B"/><text x="28" y="280" class="t-val" fill="#F4EFE6">līdz 1000+ sējumu, ko viņam piedēvē</text></svg></div><p class="note">Tūkstoš sējumu viņam piedēvē. Atbilde būs beigās.</p><aside class="notes">Jautājums zālei: vai viens cilvēks var uzrakstīt tūkstoš sējumu? Atbilde būs faktu pārbaudē.</aside></section>
+<section class="slide s-chart" id="s28" data-n="28" aria-label="Slaids 28"><h2>Slavenākie romāni: tikai pēc 1837. gada</h2><div class="svg"><svg viewBox="0 0 1300 470" role="img" aria-label="Dimā slavenākie darbi pa gadiem: lugas līdz 1836, romāni no 1840"><line x1="30" y1="150" x2="1270" y2="150" stroke="#5F574C" stroke-width="2"/><text x="191" y="194" text-anchor="middle" class="t-axis">1830</text><text x="355" y="194" text-anchor="middle" class="t-axis">1835</text><text x="519" y="194" text-anchor="middle" class="t-axis">1840</text><text x="683" y="194" text-anchor="middle" class="t-axis">1845</text><text x="847" y="194" text-anchor="middle" class="t-axis">1850</text><text x="1011" y="194" text-anchor="middle" class="t-axis">1855</text><text x="1174" y="194" text-anchor="middle" class="t-axis">1860</text><line x1="421" y1="20" x2="421" y2="164" stroke="#8C2F2B" stroke-width="3" stroke-dasharray="10 7"/><text x="435" y="40" class="t-red">1837: Puškina duelis</text><circle cx="158" cy="150" r="12" fill="#5F574C"/><circle cx="224" cy="150" r="12" fill="#5F574C"/><circle cx="257" cy="150" r="12" fill="#5F574C"/><circle cx="388" cy="150" r="12" fill="#5F574C"/><circle cx="519" cy="150" r="12" fill="#8C2F2B"/><circle cx="650" cy="150" r="12" fill="#8C2F2B"/><circle cx="650" cy="120" r="12" fill="#8C2F2B"/><circle cx="683" cy="150" r="12" fill="#8C2F2B"/><circle cx="683" cy="120" r="12" fill="#8C2F2B"/><circle cx="716" cy="150" r="12" fill="#8C2F2B"/><circle cx="748" cy="150" r="12" fill="#8C2F2B"/><circle cx="847" cy="150" r="12" fill="#8C2F2B"/><circle cx="1142" cy="150" r="12" fill="#8C2F2B"/><text x="30" y="260" class="t-head" style="font-size:38px">Pirms: lugas</text><text x="30" y="306" class="t-small"><tspan fill="#5F574C">1829</tspan>  Anrī III un viņa galms</text><text x="30" y="344" class="t-small"><tspan fill="#5F574C">1831</tspan>  Antonijs</text><text x="30" y="382" class="t-small"><tspan fill="#5F574C">1832</tspan>  Nelas tornis</text><text x="30" y="420" class="t-small"><tspan fill="#5F574C">1836</tspan>  Kīns</text><text x="560" y="260" class="t-head" style="font-size:38px" fill="#8C2F2B">Pēc: romāni</text><text x="560" y="306" class="t-small"><tspan fill="#8C2F2B">1840</tspan>  Paukošanas skolotājs</text><text x="560" y="344" class="t-small"><tspan fill="#8C2F2B">1844</tspan>  Trīs musketieri</text><text x="560" y="382" class="t-small"><tspan fill="#8C2F2B">1844</tspan>  Grāfs Monte Kristo</text><text x="560" y="420" class="t-small"><tspan fill="#8C2F2B">1845</tspan>  Divdesmit gadus vēlāk</text><text x="930" y="306" class="t-small"><tspan fill="#8C2F2B">1845</tspan>  Karaliene Margo</text><text x="930" y="344" class="t-small"><tspan fill="#8C2F2B">1846</tspan>  Monsoro dāma</text><text x="930" y="382" class="t-small"><tspan fill="#8C2F2B">1847</tspan>  Vikonts de Braželons</text><text x="930" y="420" class="t-small"><tspan fill="#8C2F2B">1850</tspan>  Melnā tulpe</text><text x="930" y="458" class="t-small"><tspan fill="#8C2F2B">1859</tspan>  Kaukāzs</text></svg></div><p class="note">Līdz 1837. gadam Dimā ir dramaturgs. Lielie romāni sākas 1840. gados.</p><aside class="notes">Puškina pēdējais lielais darbs „Kapteiņa meitiņa” iznāk 1836. gadā. Dimā līdz 1837. gadam ir dramaturgs, lielie romāni sākas 1840. gados. Skala: 1795–1875.</aside></section>
+<section class="slide s-chart" id="s29" data-n="29" aria-label="Slaids 29"><h2>Viens beidz maiņu, otrs sāk</h2><div class="svg"><svg viewBox="0 0 1300 360" role="img" aria-label="Puškina un Dimā dzīves un rakstīšanas laiks"><line x1="239" y1="40" x2="239" y2="310" stroke="#D8CDB8" stroke-width="1"/><text x="239" y="342" text-anchor="middle" class="t-axis">1800</text><line x1="376" y1="40" x2="376" y2="310" stroke="#D8CDB8" stroke-width="1"/><text x="376" y="342" text-anchor="middle" class="t-axis">1810</text><line x1="514" y1="40" x2="514" y2="310" stroke="#D8CDB8" stroke-width="1"/><text x="514" y="342" text-anchor="middle" class="t-axis">1820</text><line x1="651" y1="40" x2="651" y2="310" stroke="#D8CDB8" stroke-width="1"/><text x="651" y="342" text-anchor="middle" class="t-axis">1830</text><line x1="789" y1="40" x2="789" y2="310" stroke="#D8CDB8" stroke-width="1"/><text x="789" y="342" text-anchor="middle" class="t-axis">1840</text><line x1="926" y1="40" x2="926" y2="310" stroke="#D8CDB8" stroke-width="1"/><text x="926" y="342" text-anchor="middle" class="t-axis">1850</text><line x1="1064" y1="40" x2="1064" y2="310" stroke="#D8CDB8" stroke-width="1"/><text x="1064" y="342" text-anchor="middle" class="t-axis">1860</text><line x1="1201" y1="40" x2="1201" y2="310" stroke="#D8CDB8" stroke-width="1"/><text x="1201" y="342" text-anchor="middle" class="t-axis">1870</text><text x="0" y="114" class="t-lab">Puškins</text><rect x="225" y="70" width="522" height="66" fill="#1B1A17" opacity=".16"/><rect x="431" y="70" width="316" height="66" fill="#1B1A17"/><text x="732" y="113" text-anchor="end" class="t-val" fill="#F4EFE6">raksta 1814–1837</text><text x="0" y="234" class="t-lab">Dimā</text><rect x="266" y="190" width="935" height="66" fill="#8C2F2B" opacity=".16"/><rect x="638" y="190" width="564" height="66" fill="#8C2F2B"/><text x="1185" y="233" text-anchor="end" class="t-val" fill="#F4EFE6">raksta 1829–1870</text><line x1="748" y1="30" x2="748" y2="318" stroke="#B8862E" stroke-width="4"/><text x="758" y="26" class="t-small">1837</text></svg></div><p class="note">Mēs neko neapgalvojam.</p><aside class="notes">Puškina pēdējais lielais darbs „Kapteiņa meitiņa” iznāk 1836. gadā.</aside></section>
+<section class="slide s-salon" id="s30" data-n="30" aria-label="Slaids 30"><div class="work"><img src="img/dantes_rock.jpg" width="939" height="1400" alt="d’Anthès → Dantès" class="" loading="lazy" decoding="async"></div><div class="other"><img src="img/dantes.jpg" width="1021" height="1400" alt="Žoržs Dantess" class="" loading="lazy" decoding="async"></div>
+<h2 class="title">d’Anthès → Dantès</h2><div class="context"><p>Šāvējs 1837. gadā. Grāfs Monte Kristo 1844. gadā. Franciski abus izrunā vienādi.</p></div><p class="cap">F.-L. Fransē, „Dantess uz klints”; Ž. Dantesa portrets</p><aside class="notes">Franciski abus uzvārdus izrunā vienādi. Edmons Dantess no If cietokļa izbēg, ieņemot miruša cellesbiedra vietu līķa maisā. Īstais Dantess romāna iznākšanas laikā bija dzīvs un dzīvoja Francijā.</aside></section>
+<section class="slide s-full fit-cover" id="s31" data-n="31" aria-label="Slaids 31"><div class="bleed"><img src="img/chateau_if.jpg" width="1200" height="787" alt="Izbēg no cietokšņa mirušā vietā" class="" loading="lazy" decoding="async"></div><div class="panel left"><h2>Izbēg no cietokšņa mirušā vietā</h2><p>Edmons Dantess pamet If cietoksni līķa maisā un atgriežas ar citu vārdu. Tīrā izdoma, protams.</p></div><p class="cap">If cietoksnis (foto: Marian78ro, CC BY-SA 4.0)</p><aside class="notes">Poperečnijs: Puškins romānā vienkārši apraksta, kā pats aizlaidās, izliekoties par mirušu.</aside></section>
+<section class="slide s-word dark" id="s32" data-n="32" aria-label="Slaids 32"><div class="big"><p>Bet tas vēl nav viss.</p></div><p class="sub">Bonuss no tās pašas sērijas: Pēteris I</p><aside class="notes">Iedvesma: Daņila Poperečnija „Реальная история” (2016–2017). Viņa Puškina sērija sākas ar Pēteri I.</aside></section>
+<section class="slide s-pair" id="s33" data-n="33" aria-label="Slaids 33"><div class="head"><h2>Aizbrauc uz Eiropu. Atgriežas kāds cits.</h2></div><div class="duo">
+<figure><img src="img/peter_young.jpg" width="846" height="1400" alt="Pēteris I, 1698" class="" loading="lazy" decoding="async"><figcaption>Pēteris I, 1698</figcaption></figure>
+<figure><img src="img/peter_old.jpg" width="1003" height="1400" alt="Pēteris I, 1717" class="" loading="lazy" decoding="async"><figcaption>Pēteris I, 1717</figcaption></figure></div><p class="cap">G. Knellers, 1698; Ž.-M. Natjē, 1717</p><aside class="notes">Lielā sūtniecība 1697–1698. Konspirologi: aizbrauca jauns, gudrs patriots, atgriezās izskatīties pēc 40 gadiem, ar citu kājas izmēru, aizmirsis krievu valodu. Fakts: Knellera portrets tapis Anglijā 1698. gadā, Natjē 1717. gadā. Kas notiek ar cilvēku 19 gados, katrs var spriest pats.</aside></section>
+<section class="slide s-portrait" id="s34" data-n="34" aria-label="Slaids 34"><div class="pic"><img src="img/evdokia.jpg" width="1063" height="1400" alt="Atgriežas, un sievu uzreiz uz klosteri" class="" loading="lazy" decoding="async"></div><div class="txt"><h2>Atgriežas, un sievu uzreiz uz klosteri</h2><p>Jevdokija Lopuhina, 1698. Pirms tam viņš rakstīja, ka ilgojas.</p></div><p class="cap">Nezināms autors, 18. gs.</p><aside class="notes">Fakts: 1698. gadā Pēteris piespiež Jevdokiju iet klosterī. Konspirologi: īstais Pēteris to nekad nebūtu darījis.</aside></section>
+<section class="slide s-pair" id="s35" data-n="35" aria-label="Slaids 35"><div class="head"><h2>1714: Menšikovs kļūst par Londonas Karaliskās biedrības biedru</h2><div class="lede"><p>Vēstuli paraksta Ņūtons. Par ko? Konspirologi zina.</p></div></div><div class="duo">
+<figure><img src="img/menshikov.jpg" width="1087" height="1400" alt="Aleksandrs Menšikovs" class="" loading="lazy" decoding="async"><figcaption>Aleksandrs Menšikovs</figcaption></figure>
+<figure><img src="img/newton.jpg" width="1163" height="1400" alt="Īzaks Ņūtons" class="" loading="lazy" decoding="async"><figcaption>Īzaks Ņūtons</figcaption></figure></div><p class="cap">Nezināms autors (Metropolitēna muzejs, CC0); G. Knellers, 1689</p><aside class="notes">Fakts: Menšikovu tiešām 1714. gadā uzņēma Karaliskajā biedrībā, un vēstuli parakstīja Ņūtons kā prezidents. Poperečnija versija: Menšikovs vadīja dubultnieku Eiropas slepenās ložas uzdevumā.</aside></section>
+<section class="slide s-portrait" id="s36" data-n="36" aria-label="Slaids 36"><div class="pic"><img src="img/ironmask.jpg" width="711" height="1024" alt="1698: Bastīlijā ieved ieslodzīto maskā" class="" loading="lazy" decoding="async"></div><div class="txt"><h2>1698: Bastīlijā ieved ieslodzīto maskā</h2><p>Tas pats gads. Un kurš uzrakstīja romānu par Dzelzs masku? Dimā.</p></div><p class="cap">Š. Laplants pēc A. de Nēvila</p><aside class="notes">Fakts: ieslodzītais ar masku (melna samta, nevis dzelzs) Bastīlijā nonāk 1698. gada septembrī. Dimā viņu iepin romānā „Vikonts de Braželons” (1847–1850). Konspirologi: tas ir īstais Pēteris I, un Puškins-Dimā ar romānu novērš uzmanību.</aside></section>
+<section class="slide s-chain" id="s37" data-n="37" aria-label="Slaids 37"><h2>Viss savienojas</h2><div class="chain"><figure class="link"><img src="img/peter_young.jpg" width="846" height="1400" alt="Pēteris I" class="" loading="lazy" decoding="async"><figcaption><b>Pēteris I</b><span>1698: atgriežas „cits”</span></figcaption></figure><figure class="link"><img src="img/ironmask.jpg" width="711" height="1024" alt="Dzelzs maska" class="" loading="lazy" decoding="async"><figcaption><b>Dzelzs maska</b><span>1698: Bastīlijā</span></figcaption></figure><figure class="link"><img src="img/dumas_nadar.jpg" width="1062" height="1400" alt="Dimā" class="" loading="lazy" decoding="async"><figcaption><b>Dimā</b><span>raksta par masku</span></figcaption></figure><figure class="link"><img src="img/tropinin.jpg" width="1287" height="1400" alt="Puškins" class="" loading="lazy" decoding="async"><figcaption><b>Puškins</b><span>zina par Pēteri</span></figcaption></figure></div><aside class="notes">Šeit lēnām savelc visu kopā. Poperečnija loģika: Puškins zina par Pētera nomaiņu, strādā caram, un kā Dimā raksta par masku tā, lai visi domātu par karaļa dvīni.</aside></section>
+<section class="slide s-portrait" id="s38" data-n="38" aria-label="Slaids 38"><div class="pic"><img src="img/pushkin_drawing.jpg" width="744" height="1198" alt="Puškins, cara aģents" class="" loading="lazy" decoding="async"></div><div class="txt"><h2>Puškins, cara aģents</h2><p>Trimdas ir aizsegs. Kurš vēl runā franciski kā dzimtajā valodā un prot rakstīt romānus?</p></div><p class="cap">A. Puškina zīmējums manuskriptā</p><aside class="notes">Poperečnija versija: dumpinieka tēls bija kopīgi ar Nikolaju I izdomāts, lai izskaidrotu prombūtni. Īstenībā Saša bija misijās.</aside></section>
+<section class="slide s-portrait" id="s39" data-n="39" aria-label="Slaids 39"><div class="pic"><img src="img/pushkin_doodle.jpg" width="629" height="797" alt="1840: Dimā raksta par dekabristiem" class="" loading="lazy" decoding="async"></div><div class="txt"><h2>1840: Dimā raksta par dekabristiem</h2><p>„Paukošanas skolotājs”. Detaļas kā cilvēkam, kurš pats tur bijis. Nikolajs I grāmatu aizliedz.</p></div><p class="cap">A. Puškina zīmējumi manuskriptā</p><aside class="notes">Romāna pamatā: dekabrista Ivana Aņņenkova un francūzietes Polīnas Geblas stāsts. Puškina liceja draugi Puščins un Kihelbekers bija dekabristi. Dimā Krievijā beidzot satika īstos Aņņenkovus. Puškina liceja draugi Puščins un Kihelbekers bija dekabristi.</aside></section>
+<section class="slide s-salon" id="s40" data-n="40" aria-label="Slaids 40"><div class="work"><img src="img/caucase.jpg" width="1045" height="1400" alt="1855: mirst Nikolajs I. 1858: Dimā brauc uz Krieviju" class="" loading="lazy" decoding="async"></div><div class="other"><img src="img/map_dumas.jpg" width="1600" height="900" alt="Dimā maršruts" class="" loading="lazy" decoding="async"></div>
+<h2 class="title">1855: mirst Nikolajs I. 1858: Dimā brauc uz Krieviju</h2><div class="context"><p>„Pirmo reizi”. Pēterburga, Maskava, Volga, Kaukāzs. Tiflisas pirtis, kuras Puškins slavēja 1829. gadā.</p></div><p class="cap">Ž.-P. Muanē, „Kaukāzs” afiša</p><aside class="notes">Tiflisa un Kaukāzs: turpat, kur Puškins bija 1829. gadā. Sazvērestības versijā viņš vienkārši apciemo vecās vietas. Visu ceļu viņu slepeni novēro cara policija. Kā vecos laikos.</aside></section>
+<section class="slide s-pair" id="s41" data-n="41" aria-label="Slaids 41"><div class="head"><h2>Divi Sašas, viena seja</h2><div class="lede"><p>Vecuma starpība: trīs gadi. Vienā telpā kopā nav manīti.</p></div></div><div class="duo">
+<figure><img src="img/kiprensky.jpg" width="1209" height="1400" alt="Aleksandrs Puškins" class="" loading="lazy" decoding="async"><figcaption>Aleksandrs Puškins</figcaption></figure>
+<figure><img src="img/dumas_nadar.jpg" width="1062" height="1400" alt="Aleksandrs Dimā" class="" loading="lazy" decoding="async"><figcaption>Aleksandrs Dimā</figcaption></figure></div><p class="cap">O. Kiprenskis, 1827; Nadārs, 1855</p><aside class="notes">Puškins: dz. 1799. gada 6. jūnijā (26. maijā pēc vecā stila). Dimā: dz. 1802. gada 24. jūlijā. Puškins pēc nāves atstāja ap 140 000 rubļu parādu; Dimā 1851. gadā bēga no kreditoriem uz Briseli.</aside></section>
+<section class="slide s-chart" id="s42" data-n="42" aria-label="Slaids 42"><h2>Saliekam blakus un neko neapgalvojam</h2><div class="svg"><svg viewBox="0 0 1300 620" role="img" aria-label="Puškina un Dimā kopīgās iezīmes"><circle cx="500" cy="320" r="300" fill="#1B1A17" fill-opacity=".05" stroke="#1B1A17" stroke-width="2"/><circle cx="800" cy="320" r="300" fill="#8C2F2B" fill-opacity=".07" stroke="#8C2F2B" stroke-width="2"/><text x="300" y="40" text-anchor="middle" class="t-head">Puškins</text><text x="1000" y="40" text-anchor="middle" class="t-head" fill="#8C2F2B">Dimā</text><text x="335" y="250" text-anchor="middle" class="t-val">Dzejnieks</text><text x="335" y="298" text-anchor="middle" class="t-val">Maskava, 1799</text><text x="335" y="346" text-anchor="middle" class="t-val">Uz Eiropu</text><text x="335" y="394" text-anchor="middle" class="t-val">neizlaiž</text><text x="965" y="250" text-anchor="middle" class="t-val">Romānists</text><text x="965" y="298" text-anchor="middle" class="t-val">Villērkotrē,</text><text x="965" y="346" text-anchor="middle" class="t-val">1802</text><text x="965" y="394" text-anchor="middle" class="t-val">Parīzē kā mājās</text><text x="650" y="180" text-anchor="middle" class="t-mid" style="font-size:30px">Aleksandrs</text><text x="650" y="226" text-anchor="middle" class="t-mid" style="font-size:30px">Sprogaini mati</text><text x="650" y="272" text-anchor="middle" class="t-mid" style="font-size:30px">Ģenerālis ar Āfrikas</text><text x="650" y="318" text-anchor="middle" class="t-mid" style="font-size:30px">saknēm ģimenē</text><text x="650" y="364" text-anchor="middle" class="t-mid" style="font-size:30px">Franču valoda</text><text x="650" y="410" text-anchor="middle" class="t-mid" style="font-size:30px">Parādi</text><text x="650" y="456" text-anchor="middle" class="t-mid" style="font-size:30px">Dēls Aleksandrs</text></svg></div><aside class="notes">Ģenerālis Tomā Aleksandrs Dimā (1762–1806): dzimis Sandomingo, verdzībā turētas afrikānietes Marī Sesetas dēls, Francijas armijas pirmais melnādainais ģenerālis.</aside></section>
+<section class="slide s-pair" id="s43" data-n="43" aria-label="Slaids 43"><div class="head"><h2>Ģenerālis ar Āfrikas saknēm. Abiem.</h2></div><div class="duo">
+<figure><img src="img/gannibal.jpg" width="933" height="1400" alt="Ābrams Hanibals" class="" loading="lazy" decoding="async"><figcaption>Ābrams Hanibals</figcaption></figure>
+<figure><img src="img/general_dumas.jpg" width="962" height="1000" alt="Tomā Aleksandrs Dimā" class="" loading="lazy" decoding="async"><figcaption>Tomā Aleksandrs Dimā</figcaption></figure></div><p class="cap">Krūšutēls (foto: Ludushka, CC BY-SA 3.0); O. Pišā</p><aside class="notes">Tomā Aleksandrs Dimā (1762–1806), dzimis Sandomingo, verdzībā turētas afrikānietes dēls, Francijas armijas pirmais melnādainais ģenerālis. Poperečnijs: Dimā pats jaucās, vai melnādains bija vecvectēvs, vecmāmiņa vai vectēvs.</aside></section>
+<section class="slide s-salon" id="s44" data-n="44" aria-label="Slaids 44"><div class="work"><img src="img/musketeers.jpg" width="1339" height="1400" alt="Lasīju abus. Tā ir viena roka." class="" loading="lazy" decoding="async"></div><div class="other"><img src="img/ruslan_cover.jpg" width="457" height="720" alt="Ruslans un Ludmila" class="" loading="lazy" decoding="async"></div>
+<h2 class="title">Lasīju abus. Tā ir viena roka.</h2><div class="context"><p>Četri jātnieki ceļā. Nolaupītā skaistule. Ļaundaris. Dueļi un nodevība.</p></div><p class="cap">Ž. Ijuo pēc M. Leluāra, „Trīs musketieri”; „Ruslans un Ludmila”, 1820</p><aside class="notes">Šeit personīgā daļa: abus lasīju bērnībā, un jau tad kaut kas likās aizdomīgi. Ruslans, Rogdajs, Farlafs un Ratmirs pret d’Artanjanu, Atosu, Portosu un Aramisu.</aside></section>
+<section class="slide s-number" id="s45" data-n="45" aria-label="Slaids 45"><div class="num">1839</div><div class="txt"><p>gadā izgudro dagerotipu. Puškina fotogrāfiju nav.</p><p>Ļoti ērti.</p></div><aside class="notes">Poperečnijs: fotogrāfiju nav, DNS nav, pirkstu nospiedumu nav. Ko viņam Parīzē teiks? „Jūs esat līdzīgs Puškina portretam”? „Jā, man visi tā saka.”</aside></section>
+<section class="slide s-word dark" id="s46" data-n="46" aria-label="Slaids 46"><div class="big"><p>Faktu pārbaude</p></div><p class="sub">Sliktā ziņa: Saša tomēr nomira</p><aside class="notes"></aside></section>
+<section class="slide s-chart" id="s47" data-n="47" aria-label="Slaids 47"><h2>Viens cilvēks nevar būt divās vietās</h2><div class="svg"><svg viewBox="0 0 1300 470" role="img" aria-label="Kur Puškins un Dimā bija vienos un tajos pašos gados"><text x="320" y="36" class="t-head" text-anchor="middle">Puškins Krievijā</text><text x="980" y="36" class="t-head" text-anchor="middle" fill="#8C2F2B">Dimā Francijā</text><line x1="20" y1="152" x2="1280" y2="152" stroke="#D8CDB8"/><text x="650" y="128" text-anchor="middle" class="t-year">1824</text><text x="560" y="126" text-anchor="end" class="t-val">Trimdā Mihailovskā</text><text x="740" y="126" class="t-val" fill="#8C2F2B">Parīzē piedzimst dēls</text><line x1="20" y1="248" x2="1280" y2="248" stroke="#D8CDB8"/><text x="650" y="224" text-anchor="middle" class="t-year">1829</text><text x="560" y="222" text-anchor="end" class="t-val">Ceļo uz Arzrumu</text><text x="740" y="222" class="t-val" fill="#8C2F2B">Parīzē triumfē „Anrī III”</text><line x1="20" y1="344" x2="1280" y2="344" stroke="#D8CDB8"/><text x="650" y="320" text-anchor="middle" class="t-year">1830</text><text x="560" y="318" text-anchor="end" class="t-val">Holēras karantīnā Boldinā</text><text x="740" y="318" class="t-val" fill="#8C2F2B">Uz barikādēm Jūlija revolūcijā</text><line x1="20" y1="440" x2="1280" y2="440" stroke="#D8CDB8"/><text x="650" y="416" text-anchor="middle" class="t-year">1837</text><text x="560" y="414" text-anchor="end" class="t-val">Ārsti apliecina nāvi</text><text x="740" y="414" class="t-val" fill="#8C2F2B">Jau 8. gadu slavens dramaturgs</text></svg></div><aside class="notes">Šeit mainīt toni. Viens cilvēks nevar vienlaikus būt karantīnā Boldinā un uz barikādēm Parīzē. Pie Puškina nāves gultas bija vairāki ārsti, tostarp Vladimirs Dāls un galma ārsts Ārents.</aside></section>
+<section class="slide s-portrait" id="s48" data-n="48" aria-label="Slaids 48"><div class="pic"><img src="img/maquet.jpg" width="262" height="354" alt="Tūkstoš sējumu? Ārpakalpojums." class="" loading="lazy" decoding="async"></div><div class="txt"><h2>Tūkstoš sējumu? Ārpakalpojums.</h2><p>Ogists Makē raksta melnrakstus „Musketieriem” un „Monte Kristo”. Vēlāk tiesājas par autorību.</p></div><p class="cap">K. Fabērs, 1847</p><aside class="notes">Makē un Dimā sadarbība: „Trīs musketieri”, „Grāfs Monte Kristo” un citi. Makē tiesā panāca lielāku samaksu, bet ne vārdu uz vāka.</aside></section>
+<section class="slide s-portrait" id="s49" data-n="49" aria-label="Slaids 49"><div class="pic"><img src="img/dantes.jpg" width="1021" height="1400" alt="Dantès un d’Anthès? Sakritība." class="" loading="lazy" decoding="async"></div><div class="txt"><h2>Dantès un d’Anthès? Sakritība.</h2><p>Īstais Dantess kļūst par Francijas senatoru un nodzīvo līdz 83. Dzīve nav taisnīga.</p></div><p class="cap">Ž. Dantesa portrets</p><aside class="notes">Dimā krieviski gandrīz neprata: Puškinu viņš pārcēla no citu sagatavotiem parindeņiem. Sašas nāves maska glabājas muzejā Moikas krastmalā 12.</aside></section>
+<section class="slide s-word dark" id="s50" data-n="50" aria-label="Slaids 50"><div class="big"><p>Katrs fakts bija patiess.</p><p>Nepatiesa bija tikai saikne starp tiem.</p></div><p class="sub">Tā top jebkura laba sazvērestības teorija.</p><aside class="notes">Jautājums zālei: kurš kurā minūtē jau ticēja? Ja paliek laiks, vēl viena strofa no „Ruslana un Ludmilas”.</aside></section>
+<section class="slide s-word" id="s51" data-n="51" aria-label="Slaids 51"><div class="big"><p>Sašam tas patiktu.</p><p>Abiem Sašām.</p></div><p class="sub">Paldies!</p><aside class="notes">Ja paliek laiks, vēl viena strofa no „Ruslana un Ludmilas”.</aside></section>
+<section class="slide s-credits" id="s52" data-n="52" aria-label="Slaids 52"><h2>Bildes un avoti</h2><p class="lede-s">Visas bildes no Wikimedia Commons. Kartes un dueļa shēma: autora zīmējumi. Iedvesma stāstam: Daņila Poperečnija „Реальная история” (YouTube, 2016–2017).</p><ul class="credits"><li>Orest Kiprensky, <i>Orest Kiprensky - Портрет поэта А.С.Пушкина - Google Art Project.jpg</i>, Public domain</li><li>Vasily Andreevich Tropinin, <i>Pushkin Alexander, 1827, fragment.jpg</i>, Public domain</li><li>Nadar, <i>Nadar - Alexander Dumas père (1802-1870) - Google Art Project 2.jpg</i>, Public domain</li><li>Achille Devéria, <i>Alexandre Dumas par Achille Devéria (1829).png</i>, Public domain</li><li>Unknown authorUnknown author, <i>D&#x27;Anthès.jpg</i>, Public domain</li><li>Alexander Brullov, <i>Natalia Pushkina by Brullov.jpg</i>, Public domain</li><li>Léon Jean Baptiste Sabatier / Леон Жан-Батист Сабатье (?—1887), <i>Ekaterina Goncharova baronessa Gekkern.jpg</i>, Public domain</li><li>Ludushka, <i>Петровское. Бюст А.П. Ганнибала.jpg</i>, CC BY-SA 3.0</li><li>Olivier Pichat, <i>Thomas Alexandre Dumas - Olivier Pichat.jpg</i>, Public domain</li><li>Georg von Bothmann, <i>Botman - Emperor Nicholas I (cropped) (b).jpg</i>, Public domain</li><li>Adrian Volkov, <i>Duel of Pushkin and d&#x27;Anthes (19th century).jpg</i>, Public domain</li><li>Ilya Repin, <i>Yevgeny Onegin by Repin.jpg</i>, Public domain</li><li>Lkitrossky, <i>PushkinMask.jpg</i>, Public domain</li><li>Alexxx1979, <i>Grave of Alexander Pushkin in Svyatogorsky Monastery P7180700 2350.jpg</i>, CC BY-SA 4.0</li><li>Florstein (Telegram:WikiPhoto.Space), <i>Pushkin Apartment Museum SPB 05.jpg</i>, CC BY-SA 4.0</li><li>unknown, scanned and processed by Mariluna., <i>Lyceum in Tsarskoye Selo, Peterburg, 1820s.jpg</i>, Public domain</li><li>Poem: A. Pushkin. Artist: unknown, <i>Ruslan and Ludmila front page 1820.jpg</i>, Public domain</li><li>Godfrey Kneller, <i>Sir Godfrey Kneller (1646-1723) - Peter the Great, Tsar of Russia (1672-1725) - RCIN 405645 - Royal Collection.jpg</i>, Public domain</li><li>Jean-Marc Nattier, <i>Jean-Marc Nattier, Peter the Great (1717).jpg</i>, Public domain</li><li>Charles Laplante / After Alphonse de Neuville, <i>Alphonse de Neuville - Le masque de fer.jpg</i>, Public domain</li><li>Unknown authorUnknown author, <i>Alexander Danilovich Menshikov (1673–1729) MET DP237218.jpg</i>, CC0</li><li>Godfrey Kneller, <i>Portrait of Sir Isaac Newton, 1689 (brightened).jpg</i>, Public domain</li><li>Unknown authorUnknown author, <i>Eudokia Lopukhina (18 c., Chukhloma museum).jpg</i>, Public domain</li><li>Lithograph by C. Faber, <i>Auguste Maquet 1847.jpg</i>, Public domain</li><li>Jebulon, <i>Château Monte Cristo Alexandre Dumas le Port Marly.jpg</i>, CC0</li><li>Marian78ro, <i>Chateau d&#x27;If view.jpg</i>, CC BY-SA 4.0</li><li>François-Louis Français, <i>Louis Français-Dantès sur son rocher.jpg</i>, Public domain</li><li>Jules Huyot / After Maurice Leloir, <i>Dartagnan-musketeers.jpg</i>, Public domain</li><li>Moynet, Jean-Pierre (1819-1876). Illustrateur, <i>Le Caucase par Alexandre Dumas affiche, Jean-Pierre Moynet.jpg</i>, Public domain</li><li>Nezināms autors, <i>Pushkin i ya by mog 1826.jpg</i>, Public domain</li><li>Alexander Pushkin, <i>Pushkin doodle.jpg</i>, Public domain</li><li>Nadar, <i>Personnalités des arts et des lettres - Alexandre Dumas fils (Nadar).jpg</i>, Public domain</li></ul><aside class="notes">Bilžu autori un licences.</aside></section>
+</div></div>
+<div class="progress" id="progress"></div>
+<div class="count" id="count"></div>
+<div class="help">← → slaidi · F pilnekrāns · N piezīmes · cipars + Enter: uz slaidu</div>
+<div class="notes-panel" id="notes" aria-live="polite"></div>
+<script>
+(() => {
+  const deck = document.getElementById('deck');
+  const slides = [...deck.querySelectorAll('.slide')];
+  const total = slides.length;
+  let cur = 0, typed = '', uiTimer;
+
+  function fit() {
+    const s = Math.min(innerWidth / 1600, innerHeight / 900);
+    deck.style.transform = `scale(${s})`;
+  }
+
+  function warm(i) {
+    for (let k = i - 1; k <= i + 2; k++) {
+      const sl = slides[k];
+      if (sl) sl.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = 'eager'; });
+    }
+  }
+
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(total - 1, i));
+    slides[cur].classList.remove('on');
+    cur = i;
+    slides[cur].classList.add('on');
+    warm(cur);
+    document.getElementById('progress').style.width = ((cur + 1) / total * 100) + '%';
+    document.getElementById('count').textContent = `${cur + 1} / ${total}`;
+    const n = slides[cur].querySelector('.notes');
+    document.getElementById('notes').innerHTML = `<b>${cur + 1}.</b>` + (n ? n.innerHTML : '');
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+
+  function poke() {
+    document.body.classList.add('ui');
+    clearTimeout(uiTimer);
+    uiTimer = setTimeout(() => document.body.classList.remove('ui'), 1800);
+  }
+
+  addEventListener('keydown', ev => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    const k = ev.key;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k) && !(k === 'Enter' && typed)) { ev.preventDefault(); show(cur + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { ev.preventDefault(); show(cur - 1); }
+    else if (k === 'Home') show(0);
+    else if (k === 'End') show(total - 1);
+    else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+    else if (k === 'n' || k === 'N') document.body.classList.toggle('show-notes');
+    else if (/^[0-9]$/.test(k)) { typed += k; poke(); document.getElementById('count').textContent = '→ ' + typed; return; }
+    if (k === 'Enter' && typed) { ev.preventDefault(); show(parseInt(typed, 10) - 1); }
+    if (k !== 'Shift') typed = '';
+  });
+
+  deck.addEventListener('click', ev => {
+    if (ev.target.closest('a')) return;
+    const r = deck.getBoundingClientRect();
+    show(ev.clientX < r.left + r.width * 0.3 ? cur - 1 : cur + 1);
+  });
+
+  let sx = null;
+  addEventListener('touchstart', ev => { sx = ev.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', ev => {
+    if (sx === null) return;
+    const dx = ev.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  });
+
+  addEventListener('mousemove', poke);
+  addEventListener('resize', fit);
+  addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1, false));
+  fit();
+  slides.forEach(s => s.classList.remove('on'));
+  cur = 0;
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1, false);
+})();
+</script>
+</body>
+</html>
