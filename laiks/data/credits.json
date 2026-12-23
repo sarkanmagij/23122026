@@ -203,5 +203,50 @@
   "artist": "Blizzard Entertainment",
   "file": "Dire_Maul_loading_screen.jpg",
   "license": "© Blizzard Entertainment, via warcraft.wiki.gg"
+ },
+ "alliance": {
+  "artist": "Blizzard Entertainment",
+  "file": "Alliance_Crest.png",
+  "license": "© Blizzard Entertainment, via warcraft.wiki.gg"
+ },
+ "horde": {
+  "artist": "Blizzard Entertainment",
+  "file": "Horde_Crest.png",
+  "license": "© Blizzard Entertainment, via warcraft.wiki.gg"
+ },
+ "black_empire": {
+  "artist": "Blizzard Entertainment",
+  "file": "CThunPreHistory.jpg",
+  "license": "© Blizzard Entertainment, via warcraft.wiki.gg"
+ },
+ "keeper": {
+  "artist": "Blizzard Entertainment",
+  "file": "Chronicle_4_Keepers.png",
+  "license": "© Blizzard Entertainment, via warcraft.wiki.gg"
+ },
+ "old_god": {
+  "artist": "Blizzard Entertainment",
+  "file": "Old_Gods_2.jpg",
+  "license": "© Blizzard Entertainment, via warcraft.wiki.gg"
+ },
+ "pantheon_of_order": {
+  "artist": "Blizzard Entertainment",
+  "file": "Pantheon_Chronicle.jpg",
+  "license": "© Blizzard Entertainment, via warcraft.wiki.gg"
+ },
+ "titan_forged": {
+  "artist": "Blizzard Entertainment",
+  "file": "Chronicle_Titan-forged_v_Elemental_Lords.jpg",
+  "license": "© Blizzard Entertainment, via warcraft.wiki.gg"
+ },
+ "curse_of_flesh": {
+  "artist": "Blizzard Entertainment",
+  "file": "Curse_of_Flesh_HS.jpg",
+  "license": "© Blizzard Entertainment, via warcraft.wiki.gg"
+ },
+ "worldmap": {
+  "artist": "Blizzard Entertainment",
+  "file": "WorldMap-World_c60.jpg",
+  "license": "© Blizzard Entertainment, via warcraft.wiki.gg"
  }
 }

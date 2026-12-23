@@ -168,6 +168,39 @@ def svg_origins():
     return "".join(out)
 
 
+def svg_history():
+    st = [(T("Senatnē", "Ancient times"), "Old Gods", T("ierodas un uzceļ Black Empire", "arrive and build the Black Empire"), "forsaken"),
+          (T("Senatnē", "Ancient times"), T("Titāni", "Titans"), T("ieslēdz Old Gods pazemē", "lock the Old Gods underground"), "sky"),
+          (T("Senatnē", "Ancient times"), "Keepers", T("sakārto pasauli, iesēj dzīvību", "shape the world, seed life"), "sky"),
+          (T("~20 000 BDP", "~20,000 BDP"), T("Troļļi", "Trolls"), T("pirmās impērijas", "the first empires"), "troll"),
+          (T("~15 000 BDP", "~15,000 BDP"), "Night Elves", T("pie Well of Eternity", "at the Well of Eternity"), "nelf"),
+          (T("10 000 BDP", "10,000 BDP"), "Sundering", T("kontinents saplīst", "the continent breaks apart"), "helf"),
+          (T("Gads 0", "Year 0"), "Dark Portal", T("ierodas orki", "the orcs arrive"), "orc"),
+          ("25 ADP", "World of Warcraft", T("mēs esam šeit", "we are here"), "sky")]
+    n = len(st)
+    x = lambda i: 90 + i * (1120 / (n - 1))
+    base = 250
+    out = [f'<svg viewBox="0 0 1300 470" role="img" aria-label="{T("Azerotas vēsture vienā līnijā", "The history of Azeroth on one line")}">',
+           f'<line x1="40" y1="{base}" x2="1260" y2="{base}" stroke="{TXT}" stroke-width="3"/>']
+    for i, (when, what, sub, key) in enumerate(st):
+        c = RACE[key] if key != "forsaken" else "#9B7FD1"
+        up = i % 2 == 0
+        out.append(f'<circle cx="{x(i):.0f}" cy="{base}" r="13" fill="{c}"/>')
+        y0 = base - 40 if up else base + 58
+        if up:
+            out.append(f'<text x="{x(i):.0f}" y="{y0-64}" text-anchor="middle" class="t-axis">{e(when)}</text>')
+            out.append(f'<text x="{x(i):.0f}" y="{y0-32}" text-anchor="middle" class="t-lab" style="font-size:26px" fill="{c}">{e(what)}</text>')
+            for j, l in enumerate(wrap(sub, 18)[:2]):
+                out.append(f'<text x="{x(i):.0f}" y="{y0 + j*26 - 4}" text-anchor="middle" class="t-small" style="font-size:20px">{e(l)}</text>')
+        else:
+            out.append(f'<text x="{x(i):.0f}" y="{y0}" text-anchor="middle" class="t-axis">{e(when)}</text>')
+            out.append(f'<text x="{x(i):.0f}" y="{y0+32}" text-anchor="middle" class="t-lab" style="font-size:26px" fill="{c}">{e(what)}</text>')
+            for j, l in enumerate(wrap(sub, 18)[:2]):
+                out.append(f'<text x="{x(i):.0f}" y="{y0 + 62 + j*26}" text-anchor="middle" class="t-small" style="font-size:20px">{e(l)}</text>')
+    out.append("</svg>")
+    return "".join(out)
+
+
 # ---------------------------------------------------------------- karte (taustiņš M)
 
 def map_data():
@@ -187,6 +220,12 @@ def map_data():
         "echo": (30.4, 56.2, "Echo Isles"),
     }
     ev = [
+        (T("Senatnē", "Ancient times"), "?", "well", T("Old Gods un titāni", "Old Gods and titans"),
+         T("Old Gods ierodas un paverdzina planētas stihijas. Titāni ar savu armiju viņus sakauj un ieslēdz pazemē.",
+           "The Old Gods arrive and enslave the planet’s elements. The titans and their army defeat them and lock them underground.")),
+        (T("Senatnē", "Ancient times"), "", "well", T("Pasaules sakārtošana", "The Ordering"),
+         T("Keepers veido kontinentu Kalimdor un iesēj dzīvību. Vidū izveidojas Well of Eternity.",
+           "The Keepers shape the continent of Kalimdor and seed life. The Well of Eternity forms at its centre.")),
         (-20055, "−20k", "kalimdor", T("Troļļi ir pirmie", "The trolls are first"),
          T("Troļļi veido pirmās apmetnes Kalimdor ziemeļos un lielākas pilsētas dienvidos. Vēl nav ne elfu, ne cilvēku.",
            "Trolls build the first settlements in northern Kalimdor and larger cities in the south. No elves, no humans yet.")),
@@ -257,7 +296,8 @@ def map_data():
     return {
         "kind": "image", "image": "img/worldmap.jpg", "aspect": round(1002 / 668, 4),
         "title": T("Azerotas karte", "Map of Azeroth"), "places": places,
-        "events": [{"label": yr(y), "tick": tick, "place": p, "title": t, "text": x} for y, tick, p, t, x in ev],
+        "events": [{"label": y if isinstance(y, str) else yr(y), "tick": tick, "place": p, "title": t, "text": x}
+                   for y, tick, p, t, x in ev],
     }
 
 
@@ -271,6 +311,74 @@ def slides():
       credit=f"Zandalari troll; Kalimdor ({CR})",
       notes=T("Akadēmisks tonis, nopietna seja. Šis ir zinātnisks referāts. Visi gadi skaitīti no Dark Portal atvēršanas (gads 0): BDP ir pirms, ADP pēc. Mūsu serveris dzīvo 25. gadā pēc portāla. Taustiņš M atver karti ar laika līniju.",
               "Academic tone, straight face. This is a scientific paper. All years are counted from the opening of the Dark Portal (year 0): BDP is before, ADP after. Our realm lives in year 25 after the Portal. Press M for the map with the timeline."))
+
+    # ------------------------------------------------ ievads tiem, kas nav spēlējuši
+    S("word", text=T("Vispirms: kas ir Azerota?", "First: what is Azeroth?"),
+      sub=T("Īss ievads tiem, kas Warcraft nav spēlējuši", "A short intro for those who have never played Warcraft"), dark=True,
+      notes=T("Šī daļa ir tiem, kas Warcraft nekad nav redzējuši. Pēc tam viss pārējais būs saprotams.",
+              "This part is for people who have never seen Warcraft. After it, everything else will make sense."))
+
+    S("full", img="worldmap", fit="contain", title=T("Azerota ir planēta", "Azeroth is a planet"),
+      text=T("Fantāzijas pasaule no Blizzard spēlēm Warcraft (kopš 1994) un World of Warcraft (kopš 2004). Divi lieli kontinenti un okeāns ar milzu virpuli vidū.",
+             "The fantasy world of Blizzard’s Warcraft games (since 1994) and World of Warcraft (since 2004). Two big continents and an ocean with a giant whirlpool in the middle."),
+      credit=T("Azerotas pasaules karte", "World map of Azeroth") + f" ({CR})",
+      notes=T("Pa kreisi Kalimdor, pa labi Eastern Kingdoms, vidū Maelstrom. Šovakar runājam par World of Warcraft: Forever (2026). Visa Warcraft vēsture skaita gadus no Dark Portal atvēršanas; spēle notiek 25. gadā pēc tā. Taustiņš M atver šo karti ar laika līniju jebkurā brīdī.",
+              "Kalimdor on the left, the Eastern Kingdoms on the right, the Maelstrom in the middle. Tonight is about World of Warcraft: Forever (2026). Warcraft history counts years from the opening of the Dark Portal; the game is set in year 25 after it. Press M at any time for this map with a timeline."))
+
+    S("full", img="black_empire", title=T("Sākumā bija Old Gods", "In the beginning were the Old Gods"),
+      text=T("Tumsas būtnes no Void ietriecas jaunajā planētā, paverdzina tās stihijas un uzceļ Black Empire.",
+             "Creatures of the Void crash into the young planet, enslave its elements and build the Black Empire."),
+      credit=f"Black Empire ({CR})",
+      notes=T("Warcraft kosmoloģijā Void lords radīja Old Gods un sūtīja tos samaitāt jaunas pasaules dvēseles. Azerotā viņi paverdzina Elemental Lords: uguns, ūdens, zemes un gaisa valdniekus.",
+              "In Warcraft cosmology the Void lords created the Old Gods and sent them to corrupt young world-souls. On Azeroth they enslave the Elemental Lords, the rulers of fire, water, earth and air."))
+
+    S("full", img="pantheon_of_order", title=T("Tad ierodas titāni", "Then the titans arrive"),
+      text=T("Kosmiski celtnieki. Planētas iekšienē viņi atrod guļošu pasaules dvēseli: topošu titānu.",
+             "Cosmic builders. Inside the planet they find a sleeping world-soul: a titan waiting to be born."),
+      credit=f"Pantheon of Order ({CR})",
+      notes=T("Pati Azerota ir dzīva: tās kodolā guļ topošs titāns. Tāpēc visi par viņu karo, gan Old Gods, gan dēmoni.",
+              "Azeroth itself is alive: a titan-to-be sleeps in its core. That is why everyone fights over it, the Old Gods and the demons alike."))
+
+    S("portrait", img="titan_forged", title=T("Titānu armija", "The titans’ army"),
+      text=T("Akmens un metāla kalpi, titan-forged, sakauj Old Gods un ieslēdz tos pazemē. Tur viņi arī paliek. Pagaidām.",
+             "Servants of stone and metal, the titan-forged, defeat the Old Gods and lock them underground. That is where they stay. For now."),
+      credit=f"Titan-forged vs. Elemental Lords ({CR})",
+      notes=T("Titāni radīja titan-forged tieši karam ar Old Gods. Vienu no tiem, Y'Shaarj, viņi izrāva no zemes, un brūcē vēlāk izveidojās Well of Eternity.",
+              "The titans created the titan-forged precisely to fight the Old Gods. One of them, Y'Shaarj, they tore out of the ground, and the Well of Eternity later formed in the wound."))
+
+    S("portrait", img="keeper", title=T("Keepers sakārto pasauli", "The Keepers order the world"),
+      text=T("Viņi veido kalnus un upes un iesēj dzīvību. Tad titāni aiziet, un Keepers paliek pieskatīt.",
+             "They shape mountains and rivers and seed life. Then the titans leave, and the Keepers stay behind to watch over it."),
+      credit=f"Keepers, World of Warcraft: Chronicle ({CR})",
+      notes=T("To sauc par Ordering of Azeroth. Keepers mājvieta ir Ulduar Northrend. Vēlāk Old Gods vienu no viņiem, Loken, samaitā.",
+              "This is called the Ordering of Azeroth. The Keepers’ home is Ulduar in Northrend. Later the Old Gods corrupt one of them, Loken."))
+
+    S("full", img="kalimdor_landmass", fit="contain", title=T("Viens kontinents", "One continent"),
+      text=T("Pēc sakārtošanas viss ir vienā gabalā: Kalimdor. Vidū Well of Eternity. Atcerieties to aku, tā vēl uzsprāgs.",
+             "After the Ordering it is all one piece: Kalimdor. The Well of Eternity in the middle. Remember that well: it will explode."),
+      credit=T("Kalimdor pirms Sundering, „World of Warcraft: Chronicle”", "Kalimdor before the Sundering, “World of Warcraft: Chronicle”") + f" ({CR})",
+      notes=T("Salīdzini ar pirmo karti: pēc 10 000 gadiem šī zeme saplīsīs vairākos kontinentos.",
+              "Compare it with the first map: 10,000 years before the Portal this land will break into several continents."))
+
+    S("portrait", img="curse_of_flesh", title=T("Old Gods atbild: Curse of Flesh", "The Old Gods strike back: the Curse of Flesh"),
+      text=T("Titānu akmens kalpi pamazām kļūst par miesu un asinīm. No viņiem vēlāk cēlušies cilvēki, dwarfi un gnomi.",
+             "The titans’ stone servants slowly turn into flesh and blood. Humans, dwarves and gnomes will later descend from them."),
+      credit=f"Curse of Flesh ({CR})",
+      notes=T("Turiet prātā epilogam: daudzas „parastās” rases ir sabojāti titānu roboti.",
+              "Keep this in mind for the epilogue: many of the “ordinary” races are broken titan robots."))
+
+    S("chart", title=T("Azerotas vēsture vienā līnijā", "The history of Azeroth on one line"), svg=svg_history(),
+      note=T("BDP: gadi pirms Dark Portal, ADP: pēc. Līnija nav mērogā; mērogā būs pēc brīža.",
+             "BDP: years before the Dark Portal, ADP: after. The line is not to scale; the scaled version comes shortly."),
+      notes=T("Šis ir viss stāsts īsumā. Tālāk iesim pa to soli pa solim.", "This is the whole story in brief. Next we walk along it step by step."))
+
+    S("pair", a=("alliance", "Alliance"), b=("horde", "Horde"), fit="contain",
+      title=T("Divas puses: Alliance un Horde", "Two sides: the Alliance and the Horde"),
+      text=T("Spēlē katrs izvēlas pusi. Alliance: cilvēki, dwarfi, gnomi, Night Elves. Horde: orki, troļļi, Tauren, Undead.",
+             "In the game everyone picks a side. Alliance: humans, dwarves, gnomes, Night Elves. Horde: orcs, trolls, Tauren, Undead."),
+      credit=T("Frakciju ģerboņi", "Faction crests") + f" ({CR})",
+      notes=T("WoW Forever jaunā rase Skyborne ir abās pusēs. Tālāk jautājums: kurš no viņiem Azerotā ir dzīvojis visilgāk?",
+              "WoW Forever’s new race, the Skyborne, is on both sides. Next question: which of them has lived on Azeroth the longest?"))
 
     S("word", text=T("Kurš Azerotā dzīvo visilgāk?", "Who has lived on Azeroth the longest?"),
       sub=T("Pareizā atbilde dažus no jums nepriecēs.", "Some of you will not like the answer."),

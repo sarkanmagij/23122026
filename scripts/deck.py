@@ -105,6 +105,8 @@ def render(i, kind, kw):
         figs = "".join(f'<figure>{img(k, nm)}<figcaption><b>{e(nm)}</b><span>{e(r)}</span></figcaption></figure>' for k, nm, r in kw["items"])
         a = f'<h2>{e(t)}</h2><div class="row">{figs}</div>{cap(kw.get("credit", ""))}'
     elif kind == "pair":
+        if kw.get("fit") == "contain":
+            cls += " p-contain"
         (ka, na), (kb, nb) = kw["a"], kw["b"]
         extra = para(kw.get("text", ""))
         lede = f'<div class="lede">{extra}</div>' if extra else ""
