@@ -12,7 +12,19 @@ DIR = ROOT
 SIZES = {}
 CREDITS = {}
 SLIDES = []
+LANG = "lv"
 e = html.escape
+
+
+def T(lv, en):
+    """Teksts pašreizējā valodā."""
+    return en if LANG == "en" else lv
+
+
+def set_lang(lang):
+    global LANG
+    LANG = lang
+    SLIDES.clear()
 
 
 def init(subdir):
@@ -66,8 +78,8 @@ def render(i, kind, kw):
     t = kw.get("title", "")
     a = ""
     if kind == "title":
-        a = f'''<div class="work">{img(kw["main"], "Puškina portrets", eager=True)}</div>
-<div class="other">{img(kw["other"], "Ruslans un Ludmila", eager=True)}</div>
+        a = f'''<div class="work">{img(kw["main"], kw.get("main_alt", t), eager=True)}</div>
+<div class="other">{img(kw["other"], kw.get("other_alt", ""), eager=True)}</div>
 <h1 class="title">{e(t)}</h1><div class="context">{para(kw["text"])}<p class="by">{e(kw["by"])}</p></div>{cap(kw["credit"])}'''
     elif kind == "number":
         pic = f'<div class="pic">{img(kw["img"], "")}</div>' if kw.get("img") else ""
@@ -111,20 +123,58 @@ def render(i, kind, kw):
         rows = "".join(f'<li><span>{e(k)}</span><b>{e(v)}</b></li>' for k, v in kw["rows"])
         a = f'<h2>{e(t)}</h2><ul class="facts">{rows}</ul><p class="note">{e(kw.get("note", ""))}</p>'
     elif kind == "credits":
-        items = "".join(f'<li>{e(c.get("artist") or "Nezināms autors")}, <i>{e(c["file"])}</i>, {e(c["license"])}</li>' for c in CREDITS.values())
-        a = (f'<h2>Bildes un avoti</h2><p class="lede-s">{e(kw.get("lede", ""))}</p>'
+        items = "".join(f'<li>{e(c.get("artist") or T("Nezināms autors", "Unknown artist"))}, <i>{e(c["file"])}</i>, {e(c["license"])}</li>' for c in CREDITS.values())
+        a = (f'<h2>{T("Bildes un avoti", "Pictures and sources")}</h2><p class="lede-s">{e(kw.get("lede", ""))}</p>'
              f'<ul class="credits">{items}</ul>')
-        notes = "Bilžu autori un licences."
-    return (f'<section class="slide s-{kind}{cls}" id="s{n}" data-n="{n}" aria-label="Slaids {n}">'
+        notes = T("Bilžu autori un licences.", "Picture credits and licences.")
+    return (f'<section class="slide s-{kind}{cls}" id="s{n}" data-n="{n}" aria-label="{T('Slaids', 'Slide')} {n}">'
             f'{a}<aside class="notes">{e(notes)}</aside></section>')
 
 
 
-def build(title, desc, og_image, theme="salon"):
+def map_markup(md):
+    """Karte overlay logam (taustiņš M): fons + JSON ar vietām un notikumiem."""
+    if not md:
+        return ""
+    md = dict(md)
+    if md["kind"] == "geo":
+        land = json.load(open(os.path.join(DIR, "data/land.json")))
+        lon0, lat0, lon1, lat1 = land["bbox"]
+        for p in md["places"].values():
+            p["x"] = round((p["lon"] - lon0) / (lon1 - lon0) * 100, 2)
+            p["y"] = round((lat1 - p["lat"]) / (lat1 - lat0) * 100, 2)
+        md["aspect"] = round(land["w"] / land["h"], 4)
+        bg = (f'<svg class="mapbg" viewBox="0 0 {land["w"]} {land["h"]}" preserveAspectRatio="none" aria-hidden="true">'
+              f'<path d="{land["d"]}"/></svg>')
+    else:
+        bg = f'<img class="mapbg" src="{md["image"]}" alt="" loading="lazy">'
+    data = json.dumps({k: v for k, v in md.items() if k not in ("image",)}, ensure_ascii=False).replace("</", "<\\/")
+    close = T("Aizvērt (M)", "Close (M)")
+    hint = T("← → notikumi · M vai Esc aizvērt", "← → events · M or Esc to close")
+    return f'''<div class="mapov" id="mapov" hidden role="dialog" aria-modal="true" aria-label="{e(md["title"])}">
+<div class="mapcard">
+<header><h2>{e(md["title"])}</h2><span class="maphint">{hint}</span><button type="button" class="mapclose" aria-label="{close}">×</button></header>
+<div class="mapbody"><div class="mapwrap"><div class="mapbox" style="aspect-ratio:{md["aspect"]}">{bg}<div class="pins"></div></div></div>
+<div class="mapinfo"><p class="myr"></p><h3 class="mtitle"></h3><p class="mtext"></p><p class="mplace"></p>
+<div class="mnav"><button type="button" class="mprev" aria-label="←">←</button><button type="button" class="mnext" aria-label="→">→</button></div></div></div>
+<div class="mapslider"><input type="range" min="0" value="0" aria-label="{T("Laika līnija", "Timeline")}"><div class="ticks"></div></div>
+</div></div>
+<script type="application/json" id="mapdata">{data}</script>'''
+
+
+def build(title, desc, og_image, theme="salon", map_data=None):
     body = "\n".join(render(i, k, kw) for i, (k, kw) in enumerate(SLIDES))
     tpl = open(os.path.join(ROOT, "scripts/template.html")).read()
+    en = LANG == "en"
+    fname = "en.html" if en else "index.html"
     out = (tpl.replace("<!--SLIDES-->", body).replace("{{COUNT}}", str(len(SLIDES)))
            .replace("{{TITLE}}", e(title)).replace("{{DESC}}", e(desc)).replace("{{OG}}", og_image)
-           .replace("{{THEME}}", theme))
-    open(os.path.join(DIR, "index.html"), "w").write(out)
-    print(f"{len(SLIDES)} slaidi -> {os.path.relpath(DIR, ROOT)}/index.html")
+           .replace("{{THEME}}", theme).replace("{{LANG}}", LANG)
+           .replace("{{LV_ON}}", "" if en else " on").replace("{{EN_ON}}", " on" if en else "")
+           .replace("{{HOME}}", "/en.html" if en else "/")
+           .replace("{{HOME_LABEL}}", T("← Sākums", "← Home"))
+           .replace("<!--MAP-->", map_markup(map_data))
+           .replace("{{HELP}}", T("← → slaidi · F pilnekrāns · N piezīmes · M karte · L valoda · cipars + Enter: uz slaidu",
+                                  "← → slides · F fullscreen · N notes · M map · L language · number + Enter: go to slide")))
+    open(os.path.join(DIR, fname), "w").write(out)
+    print(f"{len(SLIDES)} slaidi -> {os.path.relpath(DIR, ROOT)}/{fname}")
