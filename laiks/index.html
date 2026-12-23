@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kur pazuda laiks?</title>
+<meta name="description" content="Azerotas rasu sociālantropomorfoloģisks pētījums.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Kur pazuda laiks?">
+<meta property="og:description" content="Azerotas rasu sociālantropomorfoloģisks pētījums.">
+<meta property="og:image" content="img/zandalari_troll.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%231B1A17'/%3E%3Ctext x='32' y='46' font-size='40' text-anchor='middle' fill='%23F4EFE6' font-family='Georgia'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="../fonts/newsreader-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../fonts/familjen-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Fonti: Newsreader un Familjen Grotesk, SIL Open Font License (../fonts/OFL.txt) */
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(../fonts/newsreader-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";font-style:normal;font-weight:200 800;font-display:swap;src:url(../fonts/newsreader-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url(../fonts/newsreader-latin-wght-italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Newsreader";font-style:italic;font-weight:200 800;font-display:swap;src:url(../fonts/newsreader-latin-ext-wght-italic.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/familjen-grotesk-latin-wght-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Familjen Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url(../fonts/familjen-grotesk-latin-ext-wght-normal.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+
+:root{--paper:#F4EFE6;--ink:#1B1A17;--red:#8C2F2B;--muted:#5F574C;--line:#D8CDB8;--serif:"Newsreader",Georgia,serif;--sans:"Familjen Grotesk",system-ui,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#0d0c0b;overflow:hidden}
+body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+.stage{position:fixed;inset:0;overflow:hidden}
+.deck{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;transform:translate(-50%,-50%)}
+.slide{position:absolute;inset:0;background:var(--paper);color:var(--ink);padding:72px 88px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .35s ease}
+@media (prefers-reduced-motion:reduce){.slide,.slide.on{transition:none}}
+.slide.dark{background:var(--ink);color:var(--paper)}
+.slide img{display:block;max-width:100%}
+h1,h2{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.012em;line-height:1.04;text-wrap:balance}
+.slide p{margin:0;font-size:31px;line-height:1.36;text-wrap:pretty}
+.slide p+p{margin-top:.5em}
+.cap{position:absolute;left:88px;bottom:30px;font-size:17px!important;color:var(--muted);line-height:1.2!important}
+.dark .cap{color:#A89F8E}
+.notes{display:none}
+
+/* titulslaids un salons: liels darbs zemu pa kreisi, mazs augšā pa labi, virsraksts pie mazā */
+.s-title,.s-salon{display:grid;grid-template-columns:7fr 1fr 6fr;grid-template-rows:auto 1fr auto;grid-template-areas:"work . other" "work . title" "work . context";column-gap:20px;row-gap:28px;padding-bottom:84px}
+.s-title .work,.s-salon .work{grid-area:work;align-self:end}
+.s-title .work img,.s-salon .work img{max-height:690px;width:auto;margin-right:auto;box-shadow:0 1px 0 rgba(0,0,0,.04)}
+.s-title .other,.s-salon .other{grid-area:other;justify-self:end}
+.s-title .other img,.s-salon .other img{max-height:300px;width:auto}
+.s-title .title{grid-area:title;align-self:end;font-size:92px}
+.s-salon .title{grid-area:title;align-self:end;font-size:62px}
+.s-title .context,.s-salon .context{grid-area:context;max-width:26ch;font-size:30px}
+.s-title .by{margin-top:1.2em!important;font-size:24px!important;color:var(--muted)}
+.s-salon .context p{font-size:29px}
+
+/* liels skaitlis */
+.s-number{display:flex;flex-direction:column;justify-content:center;padding-left:120px}
+.s-number .num{font-family:var(--serif);font-size:250px;line-height:.9;color:var(--red);letter-spacing:-.03em;white-space:nowrap}
+.s-number .txt{margin-top:36px;max-width:24ch;font-size:42px}
+.s-number .txt p{font-size:42px;line-height:1.25}
+.s-number .txt p+p{color:var(--muted)}
+.s-number.has-pic{padding-right:640px}
+.s-number .pic{position:absolute;right:120px;top:90px;bottom:110px;width:440px;display:flex;align-items:center;justify-content:center}
+.s-number .pic img{max-height:100%;width:auto}
+
+/* portrets: bilde pa kreisi, teksts pa labi */
+.s-portrait{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,6fr);gap:80px;align-items:center;padding-bottom:90px}
+.s-portrait .pic{height:720px;display:flex;align-items:center;justify-content:center}
+.s-portrait .pic img{max-height:100%;width:auto;max-width:100%}
+.s-portrait h2{font-size:64px;margin-bottom:28px}
+.s-portrait .txt{font-size:31px}.s-portrait .txt p{max-width:26ch}
+
+/* pilna bilde ar teksta stūri */
+.s-full .bleed{position:absolute;inset:0}
+.s-full .bleed img{width:100%;height:100%;object-fit:cover}
+.s-full .panel{position:absolute;left:0;bottom:0;max-width:760px;background:var(--paper);color:var(--ink);padding:44px 56px 76px 88px}
+.s-full.dark .panel{background:var(--ink);color:var(--paper)}
+.s-full .panel.right{left:auto;right:0;padding:44px 88px 76px 56px}
+.s-full .panel h2{font-size:56px;margin-bottom:20px}
+.s-full .panel p{font-size:28px}
+.s-full .cap{z-index:2}
+.s-full.fit-contain{display:grid;grid-template-columns:520px 1fr;gap:56px;align-items:center}
+.s-full.fit-contain .bleed{position:static;height:756px;grid-column:2;grid-row:1}
+.s-full.fit-contain .bleed img{object-fit:contain}
+.s-full.fit-contain .panel{position:static;grid-column:1;grid-row:1;background:none;padding:0;max-width:none}
+
+
+/* vārdi */
+.s-word{display:flex;flex-direction:column;justify-content:center;padding-left:140px;padding-right:180px}
+.s-word .big p{font-family:var(--serif);font-size:104px;line-height:1.05;letter-spacing:-.015em}
+.s-word .big p+p{margin-top:.15em}
+.s-word .sub{margin-top:48px!important;font-size:34px!important;color:var(--muted)}
+.s-word.dark .sub{color:#B9AD96}
+
+/* galerija un pāris */
+.s-gallery h2,.s-chart h2,.s-chain h2,.s-list h2{font-size:60px}
+.s-gallery .row{display:grid;grid-template-columns:repeat(3,1fr);gap:56px;margin-top:44px;align-items:end}
+.s-gallery figure{margin:0}
+.s-gallery img{height:540px;width:100%;object-fit:cover;object-position:50% 18%}
+.s-gallery figcaption,.s-pair figcaption,.chain figcaption{margin-top:16px;font-size:26px;line-height:1.25}
+.s-gallery figcaption b,.chain figcaption b{display:block;font-weight:600}
+.s-gallery figcaption span,.chain figcaption span{color:var(--muted)}
+.s-pair{display:grid;grid-template-columns:5fr 7fr;gap:72px;align-items:center;padding-bottom:84px}
+.s-pair h2{font-size:62px}
+.s-pair .lede{margin-top:28px;max-width:22ch;font-size:31px}
+.s-pair .duo{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:end}
+.s-pair figure{margin:0}
+.s-pair img{height:640px;width:100%;object-fit:cover;object-position:50% 20%}
+
+/* grafiki */
+.s-chart{display:flex;flex-direction:column}
+.s-chart .svg{flex:1;display:flex;align-items:center;justify-content:center;padding:24px 0 8px}
+.s-chart svg{width:100%;height:auto;max-height:600px;overflow:visible}
+.s-chart .note{font-size:27px!important;color:var(--muted);max-width:60ch}
+svg text{font-family:var(--sans);fill:var(--ink)}
+svg .t-lab{font-size:30px;font-weight:600}
+svg .t-val{font-size:30px}
+svg .t-small{font-size:24px}
+svg .t-axis{font-size:22px;fill:var(--muted)}
+svg .t-red{font-size:26px;fill:var(--red);font-weight:600}
+svg .t-head{font-family:var(--serif);font-size:46px}
+svg .t-mid{font-family:var(--serif);font-size:34px}
+svg .t-year{font-family:var(--serif);font-size:48px;fill:var(--red)}
+
+/* ķēde */
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:48px;margin-top:80px;position:relative}
+.chain::before{content:"";position:absolute;left:12%;right:12%;top:150px;height:3px;background:var(--red)}
+.chain figure{margin:0;text-align:center;position:relative}
+.chain img{width:300px;height:300px;border-radius:50%;object-fit:cover;object-position:50% 15%;margin:0 auto;border:6px solid var(--paper);outline:3px solid var(--red)}
+.chain figcaption{font-size:28px}
+
+/* saraksts */
+.s-list .facts{list-style:none;margin:56px 0 40px;padding:0;max-width:1100px}
+.s-list .facts li{display:flex;justify-content:space-between;gap:40px;border-top:2px solid var(--line);padding:24px 0;font-size:38px}
+.s-list .facts li:last-child{border-bottom:2px solid var(--line)}
+.s-list .facts b{font-family:var(--serif);font-weight:400;color:var(--red)}
+.s-list .note{font-size:26px!important;color:var(--muted)}
+
+/* avoti */
+.s-credits h2{font-size:52px}
+.s-credits .lede-s{font-size:24px!important;margin:16px 0 24px!important;max-width:80ch;color:var(--muted)}
+.s-credits .credits{columns:2;column-gap:48px;margin:0;padding:0;list-style:none;font-size:14px;line-height:1.35}
+.s-credits .credits li{break-inside:avoid;margin-bottom:6px}
+.s-credits i{color:var(--muted);font-style:normal}
+
+/* vadība */
+.progress{position:fixed;left:0;bottom:0;height:4px;background:var(--red);transition:width .3s;z-index:5}
+.count{position:fixed;right:16px;bottom:12px;font:14px var(--sans);color:#8a8070;z-index:5;opacity:0;transition:opacity .3s}
+body.ui .count{opacity:1}
+.notes-panel{position:fixed;left:0;right:0;bottom:0;max-height:34vh;overflow:auto;background:rgba(13,12,11,.94);color:#F4EFE6;font:20px/1.45 var(--sans);padding:18px 28px 26px;z-index:6;display:none}
+body.show-notes .notes-panel{display:block}
+.notes-panel b{color:#D9A441;font-weight:600;margin-right:8px}
+.help{position:fixed;top:14px;right:16px;font:14px var(--sans);color:#8a8070;z-index:5;opacity:0;transition:opacity .3s;text-align:right}
+body.ui .help{opacity:1}
+
+/* tēma „azeroth”: tumšs pergaments un zelts */
+body.theme-azeroth{--paper:#14110D;--ink:#EFE6D2;--red:#D4A24C;--muted:#A3967C;--line:#3A3226}
+.theme-azeroth .slide.dark .cap{color:#6B5F4B}
+.theme-azeroth .s-word.dark .sub{color:#6B5F4B}
+.theme-azeroth .s-number .num{color:var(--red)}
+.theme-azeroth .slide.dark h2,.theme-azeroth .slide.dark .big p{color:#14110D}
+.s-gallery.g-contain img{object-fit:contain;height:460px}
+.s-gallery.g-contain figure{text-align:center}
+</style>
+</head>
+<body class="theme-azeroth">
+<div class="stage"><div class="deck" id="deck">
+<section class="slide s-title" id="s1" data-n="1" aria-label="Slaids 1"><div class="work"><img src="img/zandalari_troll.jpg" width="1500" height="1218" alt="Puškina portrets" class="" loading="eager" decoding="async"></div>
+<div class="other"><img src="img/kalimdor_landmass.jpg" width="1500" height="1000" alt="Ruslans un Ludmila" class="" loading="eager" decoding="async"></div>
+<h1 class="title">Kur pazuda laiks?</h1><div class="context"><p>Azerotas rasu sociālantropomorfoloģisks pētījums</p><p class="by">Igors Uhaņs · World of Warcraft Forever LV</p></div><p class="cap">Zandalari troll; Kalimdora pirms Šķelšanās (© Blizzard Entertainment)</p><aside class="notes">Akadēmisks tonis, nopietna seja. Šis ir zinātnisks referāts. Visi gadi skaitīti no Tumšā portāla atvēršanas (gads 0). Mūsu serveris dzīvo 25. gadā pēc portāla.</aside></section>
+<section class="slide s-word" id="s2" data-n="2" aria-label="Slaids 2"><div class="big"><p>Kurš Azerotā dzīvo visilgāk?</p></div><p class="sub">Pareizā atbilde dažus no jums nepriecēs.</p><aside class="notes">Pajautā zālei. Ļauj minēt: elfi? cilvēki? rūķi? Visi kļūdās.</aside></section>
+<section class="slide s-number has-pic" id="s3" data-n="3" aria-label="Slaids 3"><div class="num">~20 000</div><div class="txt"><p>gadu pirms Tumšā portāla troļļi jau būvē apmetnes Kalimdorā.</p><p>Pirmie. Pirms visiem.</p></div><div class="pic"><img src="img/troll.jpg" width="936" height="1200" alt="" class="" loading="lazy" decoding="async"></div><p class="cap">Troll (© Blizzard Entertainment)</p><aside class="notes">Avots: Warcraft wiki laika līnija, ap 20 055 BDP: troļļi veido pirmās apmetnes Kalimdoras ziemeļos, lielākas pilsētas dienvidos. BDP = gadi pirms portāla.</aside></section>
+<section class="slide s-full fit-cover" id="s4" data-n="4" aria-label="Slaids 4"><div class="bleed"><img src="img/zuldazar.jpg" width="1110" height="1479" alt="16 000 BDP: Zul impērija" class="" loading="lazy" decoding="async"></div><div class="panel left"><h2>16 000 BDP: Zul impērija</h2><p>Zandalari uz Zuldazaras nogāzēm. Pirmā lielā civilizācija. Kaimiņos tikai milzu kukaiņi.</p></div><p class="cap">Zuldazar (© Blizzard Entertainment)</p><aside class="notes">Troļļi karo ar aqir, kukaiņu impēriju Azj&#x27;Aqir, un uzvar. Izdzīvojušie aqir aizbēg un izveido Ahn&#x27;Qiraj un Azjol-Nerub. Jā, to pašu Ahn&#x27;Qiraj, ko jūs reidojat. Troļļi tos izdzina pirmie.</aside></section>
+<section class="slide s-gallery g-contain" id="s5" data-n="5" aria-label="Slaids 5"><h2>Trīs impērijas, viena tauta</h2><div class="row"><figure><img src="img/zandalari_empire.jpg" width="1212" height="1500" alt="Zandalari" class="" loading="lazy" decoding="async"><figcaption><b>Zandalari</b><span>priesteri, Zuldazara</span></figcaption></figure><figure><img src="img/gurubashi_empire.jpg" width="594" height="713" alt="Gurubaši" class="" loading="lazy" decoding="async"><figcaption><b>Gurubaši</b><span>džungļi, Stranglthorna</span></figcaption></figure><figure><img src="img/amani_empire.jpg" width="794" height="712" alt="Amani" class="" loading="lazy" decoding="async"><figcaption><b>Amani</b><span>meži, Zul&#x27;Amana</span></figcaption></figure></div><p class="cap">Cilšu ģerboņi (© Blizzard Entertainment)</p><aside class="notes">Amani dibina Zul&#x27;Amanu vietā, kur nogalināja C&#x27;Thrax Kith&#x27;ix. Troļļi ir vienīgie, kas Azerotu pārvalda vēl pirms elfiem.</aside></section>
+<section class="slide s-chart" id="s6" data-n="6" aria-label="Slaids 6"><h2>Kas cik ilgi te dzīvo</h2><div class="svg"><svg viewBox="0 0 1300 560" role="img" aria-label="Cik ilgi katra rasa dzīvo Azerotā"><line x1="335" y1="10" x2="335" y2="500" stroke="#3A3226" stroke-width="1.5"/><text x="335" y="535" text-anchor="start" class="t-axis">20 000 g. pirms portāla</text><line x1="792" y1="10" x2="792" y2="500" stroke="#3A3226" stroke-width="1.5"/><text x="792" y="535" text-anchor="middle" class="t-axis">10 000</text><line x1="1249" y1="10" x2="1249" y2="500" stroke="#3A3226" stroke-width="1.5"/><text x="1249" y="535" text-anchor="end" class="t-axis">portāls</text><text x="310" y="47" text-anchor="end" class="t-lab" style="font-size:25px">Troļļi</text><rect x="332.1" y="24" width="917.9" height="34" fill="#4FA3A0"/><text x="346" y="49" class="t-small" fill="#14110D" style="font-weight:600">~20 000 gadu</text><text x="310" y="101" text-anchor="end" class="t-lab" style="font-size:25px">Naktselfi</text><rect x="563.1" y="78" width="686.9" height="34" fill="#8E7CD8"/><text x="577" y="103" class="t-small" fill="#14110D" style="font-weight:600">~15 000</text><text x="310" y="155" text-anchor="end" class="t-lab" style="font-size:25px">Cilvēki (vrykul pēcteči)</text><rect x="563.1" y="132" width="686.9" height="34" fill="#C9B8A0"/><text x="577" y="157" class="t-small" fill="#14110D" style="font-weight:600">~15 000</text><text x="310" y="209" text-anchor="end" class="t-lab" style="font-size:25px">Taureni (yaungol pēcteči)</text><rect x="700.3" y="186" width="549.7" height="34" fill="#A8774A"/><text x="714" y="211" class="t-small" fill="#14110D" style="font-weight:600">~12 000</text><text x="310" y="263" text-anchor="end" class="t-lab" style="font-size:25px">Augstie elfi Kel'Talasā</text><rect x="938.0" y="240" width="312.0" height="34" fill="#E0C065"/><text x="952" y="265" class="t-small" fill="#14110D" style="font-weight:600">6 800</text><text x="310" y="317" text-anchor="end" class="t-lab" style="font-size:25px">Gnomi</text><rect x="1111.7" y="294" width="138.3" height="34" fill="#D58AC0"/><text x="1100" y="319" text-anchor="end" class="t-small" fill="#D58AC0" style="font-weight:600">3 000</text><text x="310" y="371" text-anchor="end" class="t-lab" style="font-size:25px">Rūķi</text><rect x="1134.6" y="348" width="115.4" height="34" fill="#B07A4F"/><text x="1123" y="373" text-anchor="end" class="t-small" fill="#B07A4F" style="font-weight:600">2 500</text><text x="310" y="425" text-anchor="end" class="t-lab" style="font-size:25px">Orki</text><rect x="1247.0" y="402" width="3.0" height="34" fill="#C2483B"/><text x="1235" y="427" text-anchor="end" class="t-small" fill="#C2483B" style="font-weight:600">25 gadi</text><text x="310" y="479" text-anchor="end" class="t-lab" style="font-size:25px">Pamestie</text><rect x="1247.0" y="456" width="3.0" height="34" fill="#8C8C8C"/><text x="1235" y="481" text-anchor="end" class="t-small" fill="#8C8C8C" style="font-weight:600">3 gadi</text></svg></div><p class="note">Gadi līdz World of Warcraft (25. gads pēc portāla). Orku svītriņa ir tik šaura, ka to nevar redzēt.</p><aside class="notes">Šis ir galvenais grafiks. Parādi ar pirkstu labo apakšējo stūri: orki. 25 gadi no ~20 000. Tie ir 0,12 procenti.</aside></section>
+<section class="slide s-word dark" id="s7" data-n="7" aria-label="Slaids 7"><div class="big"><p>Bet tad viena cilts aizgāja.</p></div><p class="sub">Uz ziemeļiem. Pie ezera.</p><aside class="notes"></aside></section>
+<section class="slide s-full fit-contain" id="s8" data-n="8" aria-label="Slaids 8"><div class="bleed"><img src="img/dark_troll.jpg" width="1500" height="1000" alt="Tumšie troļļi pie Mūžības akas" class="" loading="lazy" decoding="async"></div><div class="panel left"><h2>Tumšie troļļi pie Mūžības akas</h2><p>~15 000 BDP viena tumšo troļļu cilts apmetas krastā. Akas ūdens ir… specifisks.</p></div><p class="cap">Kalimdora, karte no „World of Warcraft: Chronicle” (© Blizzard Entertainment)</p><aside class="notes">Fakts: tumšo troļļu cilts migrē uz Kalimdoras centru un apmetas pie Mūžības akas (Well of Eternity). Paaudžu laikā akas arkānā enerģija viņus pārveido.</aside></section>
+<section class="slide s-full fit-cover" id="s9" data-n="9" aria-label="Slaids 9"><div class="bleed"><img src="img/well_of_eternity.jpg" width="1500" height="1001" alt="Paaudzēs maģija viņus pārveido" class="" loading="lazy" decoding="async"></div><div class="panel left"><h2>Paaudzēs maģija viņus pārveido</h2><p>Gudrāki, garāki, violeti. Sevi sauc par kaldorei, Zvaigžņu bērniem. Par troļļiem vairs nerunā.</p></div><p class="cap">Zin-Azshari un Mūžības aka (© Blizzard Entertainment)</p><aside class="notes">Kaldorei = naktselfi. Sociālantropomorfoloģiski: klasiska augšupēja mobilitāte. Pārceļas uz labāku rajonu un izliekas, ka laukos nekad nav dzīvojuši.</aside></section>
+<section class="slide s-pair" id="s10" data-n="10" aria-label="Slaids 10"><div class="head"><h2>Atrodi piecas atšķirības</h2><div class="lede"><p>Ausis: paliek. Ilkņi: pazūd. Augstprātība: parādās.</p></div></div><div class="duo">
+<figure><img src="img/jungle_troll.jpg" width="1125" height="1500" alt="Troll" class="" loading="lazy" decoding="async"><figcaption>Troll</figcaption></figure>
+<figure><img src="img/night_elf.jpg" width="1053" height="1200" alt="Naktselfi" class="" loading="lazy" decoding="async"><figcaption>Naktselfi</figcaption></figure></div><p class="cap">Jungle troll; Malfurion, Tyrande, Illidan (© Blizzard Entertainment)</p><aside class="notes">Ļauj zālei paskatīties. Garas ausis, violeta āda, nakts dzīvesveids. Pirms 15 000 gadiem tie bija viens un tas pats ģimenes galds.</aside></section>
+<section class="slide s-list" id="s11" data-n="11" aria-label="Slaids 11"><h2>Antropomorfoloģiskais salīdzinājums</h2><ul class="facts"><li><span>Ausis</span><b>garas → garas</b></li><li><span>Āda</span><b>tumši violeta → violeta</b></li><li><span>Ilkņi</span><b>ir → nav</b></li><li><span>Dzīvo</span><b>naktīs → naktīs (pat nosaukumā)</b></li><li><span>Attieksme pret troļļiem</span><b>→ „kas tie tādi?”</b></li></ul><p class="note">Pa kreisi tumšie troļļi, pa labi naktselfi. Secinājums atstāts klausītāju ziņā.</p><aside class="notes">Nopietna seja. Tu esi zinātnieks. Pēdējā rinda ir vienīgais, kas mainījies.</aside></section>
+<section class="slide s-full fit-cover" id="s12" data-n="12" aria-label="Slaids 12"><div class="bleed"><img src="img/great_sundering.jpg" width="1500" height="850" alt="10 000 BDP: Šķelšanās" class="" loading="lazy" decoding="async"></div><div class="panel left"><h2>10 000 BDP: Šķelšanās</h2><p>Elfu karaliene pārspīlē ar maģiju. Aka uzsprāgst, 80% Kalimdoras nogrimst.</p></div><p class="cap">Great Sundering (© Blizzard Entertainment)</p><aside class="notes">Senču karš (War of the Ancients): Azšara un augstdzimušie ielaiž Degošo leģionu. Malfurions iznīcina aku, kontinents saplīst. Troļļu impērijas tikmēr turpina dzīvot savu dzīvi.</aside></section>
+<section class="slide s-portrait" id="s13" data-n="13" aria-label="Slaids 13"><div class="pic"><img src="img/queen_azshara.jpg" width="1125" height="1500" alt="Karaliene Azšara" class="" loading="lazy" decoding="async"></div><div class="txt"><h2>Karaliene Azšara</h2><p>Elfu karaliene, kas nogremdēja kontinentu. Ģimenes pasākumos par viņu nerunā.</p></div><p class="cap">Queen Azshara (© Blizzard Entertainment)</p><aside class="notes">Pēc Šķelšanās Azšara un viņas sekotāji nogrimst un kļūst par nagām. Vēl viena pārbūve.</aside></section>
+<section class="slide s-portrait" id="s14" data-n="14" aria-label="Slaids 14"><div class="pic"><img src="img/highborne.jpg" width="743" height="992" alt="7 300 BDP: augstdzimušos izraida" class="" loading="lazy" decoding="async"></div><div class="txt"><h2>7 300 BDP: augstdzimušos izraida</h2><p>Par maģiju. Viņi kuģo uz austrumiem un pa ceļam zaudē violeto krāsu.</p></div><p class="cap">Highborne sorcerer (© Blizzard Entertainment)</p><aside class="notes">Fakts no laika līnijas: augstdzimušie tiek izraidīti no Kalimdoras par arkānās maģijas lietošanu, kuģo uz Austrumu karalistēm, un viņu āda sāk zaudēt violeto toni.</aside></section>
+<section class="slide s-full fit-cover" id="s15" data-n="15" aria-label="Slaids 15"><div class="bleed"><img src="img/quel_thalas.jpg" width="1500" height="811" alt="6 800 BDP: Kel&#x27;Talasa" class="" loading="lazy" decoding="async"></div><div class="panel left"><h2>6 800 BDP: Kel&#x27;Talasa</h2><p>Augstie elfi apmetas ziemeļos. Tieši Amani troļļu mežos. Ļoti neveikli.</p></div><p class="cap">Quel&#x27;Thalas (© Blizzard Entertainment)</p><aside class="notes">Elfi dibina Kel&#x27;Talasas karalisti un sāk saukties par augstajiem elfiem. Zeme gan jau ir aizņemta: tur dzīvo Amani meža troļļi. Sākas tūkstošiem gadu ilgs kaimiņu strīds.</aside></section>
+<section class="slide s-pair" id="s16" data-n="16" aria-label="Slaids 16"><div class="head"><h2>Kaimiņi. Asinsradinieki. Nesarunājas.</h2><div class="lede"><p>Troļļi ienīst elfus jau 6 800 gadus. Neviens viņiem nav pateicis, ka viņi ir radi.</p></div></div><div class="duo">
+<figure><img src="img/forest_troll.jpg" width="1273" height="1500" alt="Meža troll" class="" loading="lazy" decoding="async"><figcaption>Meža troll</figcaption></figure>
+<figure><img src="img/high_elf.jpg" width="1129" height="1500" alt="Augstā elfe" class="" loading="lazy" decoding="async"><figcaption>Augstā elfe</figcaption></figure></div><p class="cap">Forest troll; Ranger-General Sylvanas (© Blizzard Entertainment)</p><aside class="notes">Šis ir sociālantropomorfoloģijas kodols: brālēni, kuri nezina, ka ir brālēni.</aside></section>
+<section class="slide s-full fit-cover" id="s17" data-n="17" aria-label="Slaids 17"><div class="bleed"><img src="img/zul_aman.jpg" width="1280" height="720" alt="2 800 BDP: Troļļu kari" class="" loading="lazy" decoding="async"></div><div class="panel left"><h2>2 800 BDP: Troļļu kari</h2><p>Elfi un cilvēki kopā pret Amani. Par palīdzību elfi māca cilvēkiem maģiju.</p></div><p class="cap">Zul&#x27;Aman (© Blizzard Entertainment)</p><aside class="notes">Fakts: Aratoras cilvēki palīdz Kel&#x27;Talasas elfiem sakaut Amani troļļus, un elfi par to sāk mācīt cilvēkiem arkāno maģiju. No tā vēlāk izaug Dalarāna un visas cilvēku nepatikšanas ar dēmoniem.</aside></section>
+<section class="slide s-portrait" id="s18" data-n="18" aria-label="Slaids 18"><div class="pic"><img src="img/blood_elf.jpg" width="1177" height="1500" alt="Pirms ~5 gadiem: asinselfi" class="" loading="lazy" decoding="async"></div><div class="txt"><h2>Pirms ~5 gadiem: asinselfi</h2><p>Kael&#x27;tass pārdēvē augstos elfus par asinselfiem. Rebrendings numur trīs.</p></div><p class="cap">Blood elves (© Blizzard Entertainment)</p><aside class="notes">Trešā kara laikā (20. gads pēc portāla) Kael&#x27;tass atgriežas Sudrabmēnesī un pārdēvē tautu par asinselfiem par godu kritušajiem. Ceļš: troļļi → naktselfi → augstie elfi → asinselfi. Trīs vārdu maiņas, viena ģimene.</aside></section>
+<section class="slide s-chart" id="s19" data-n="19" aria-label="Slaids 19"><h2>Troļļu ciltskoks (saīsināts)</h2><div class="svg"><svg viewBox="0 0 1300 680" role="img" aria-label="Troļļu ciltskoks: no troļļiem līdz asinselfiem"><path d="M650,74 C650,125.0 150,105.0 150,156" fill="none" stroke="#A3967C" stroke-width="2"/><path d="M650,74 C650,125.0 420,105.0 420,156" fill="none" stroke="#A3967C" stroke-width="2"/><path d="M650,74 C650,125.0 880,105.0 880,156" fill="none" stroke="#A3967C" stroke-width="2"/><path d="M880,224 C880,270.0 880,250.0 880,296" fill="none" stroke="#A3967C" stroke-width="2"/><path d="M880,224 C880,270.0 1170,250.0 1170,296" fill="none" stroke="#A3967C" stroke-width="2"/><path d="M880,364 C880,410.0 880,390.0 880,436" fill="none" stroke="#A3967C" stroke-width="2"/><path d="M880,504 C880,550.0 880,530.0 880,576" fill="none" stroke="#A3967C" stroke-width="2"/><rect x="515" y="6" width="270" height="68" rx="6" fill="#14110D" stroke="#4FA3A0" stroke-width="3"/><text x="650" y="38" text-anchor="middle" class="t-lab" style="font-size:26px" fill="#4FA3A0">Troļļi</text><text x="650" y="64" text-anchor="middle" class="t-axis" style="font-size:19px">~20 000 BDP</text><rect x="15" y="156" width="270" height="68" rx="6" fill="#14110D" stroke="#4FA3A0" stroke-width="3"/><text x="150" y="188" text-anchor="middle" class="t-lab" style="font-size:26px" fill="#4FA3A0">Zandalari</text><text x="150" y="214" text-anchor="middle" class="t-axis" style="font-size:19px">Zuldazara</text><rect x="285" y="156" width="270" height="68" rx="6" fill="#14110D" stroke="#4FA3A0" stroke-width="3"/><text x="420" y="188" text-anchor="middle" class="t-lab" style="font-size:26px" fill="#4FA3A0">Gurubaši, Amani</text><text x="420" y="214" text-anchor="middle" class="t-axis" style="font-size:19px">džungļi, meži</text><rect x="745" y="156" width="270" height="68" rx="6" fill="#14110D" stroke="#4FA3A0" stroke-width="3"/><text x="880" y="188" text-anchor="middle" class="t-lab" style="font-size:26px" fill="#4FA3A0">Tumšie troļļi</text><text x="880" y="214" text-anchor="middle" class="t-axis" style="font-size:19px">Kalimdora</text><rect x="745" y="296" width="270" height="68" rx="6" fill="#14110D" stroke="#8E7CD8" stroke-width="3"/><text x="880" y="328" text-anchor="middle" class="t-lab" style="font-size:26px" fill="#8E7CD8">Naktselfi</text><text x="880" y="354" text-anchor="middle" class="t-axis" style="font-size:19px">~15 000 BDP</text><rect x="745" y="436" width="270" height="68" rx="6" fill="#14110D" stroke="#E0C065" stroke-width="3"/><text x="880" y="468" text-anchor="middle" class="t-lab" style="font-size:26px" fill="#E0C065">Augstie elfi</text><text x="880" y="494" text-anchor="middle" class="t-axis" style="font-size:19px">7 300 BDP trimda</text><rect x="745" y="576" width="270" height="68" rx="6" fill="#14110D" stroke="#C2483B" stroke-width="3"/><text x="880" y="608" text-anchor="middle" class="t-lab" style="font-size:26px" fill="#C2483B">Asinselfi</text><text x="880" y="634" text-anchor="middle" class="t-axis" style="font-size:19px">20. g. pēc portāla</text><rect x="1035" y="296" width="270" height="68" rx="6" fill="#14110D" stroke="#4FA3A0" stroke-width="3"/><text x="1170" y="328" text-anchor="middle" class="t-lab" style="font-size:26px" fill="#4FA3A0">Tumšie troļļi</text><text x="1170" y="354" text-anchor="middle" class="t-axis" style="font-size:19px">palika mājās</text><text x="420" y="330" text-anchor="middle" class="t-small" fill="#A3967C">Troļļi un elfi: ienaidnieki</text><text x="420" y="362" text-anchor="middle" class="t-small" fill="#A3967C">jau 6 800 gadus.</text><text x="420" y="394" text-anchor="middle" class="t-small" fill="#D4A24C">Radi. Neviens nav pateicis.</text></svg></div><p class="note">Visi elfi Azerotā ir troļļu pēcteči.</p><aside class="notes">Apstājies uz šī slaida. Ļauj tam iesūkties.</aside></section>
+<section class="slide s-word dark" id="s20" data-n="20" aria-label="Slaids 20"><div class="big"><p>Un pārējie?</p></div><p class="sub">Arī pārbūvēti.</p><aside class="notes"></aside></section>
+<section class="slide s-pair" id="s21" data-n="21" aria-label="Slaids 21"><div class="head"><h2>Cilvēki: saraukušies vrykul</h2><div class="lede"><p>~15 000 BDP Miesas lāsts. Bērni piedzimst mazi un vāji. Tagad: Stormvinda.</p></div></div><div class="duo">
+<figure><img src="img/vrykul.jpg" width="1125" height="1500" alt="Vrykul" class="" loading="lazy" decoding="async"><figcaption>Vrykul</figcaption></figure>
+<figure><img src="img/human.jpg" width="600" height="800" alt="Cilvēks" class="" loading="lazy" decoding="async"><figcaption>Cilvēks</figcaption></figure></div><p class="cap">Victorious Vrykul; Cariel Roame (© Blizzard Entertainment)</p><aside class="notes">Fakts: Miesas lāsts skar Dragonflayer vrykul, viņu pēcnācēji piedzimst sīki un vāji, un to pēctečus vēlāk sauc par cilvēkiem.</aside></section>
+<section class="slide s-pair" id="s22" data-n="22" aria-label="Slaids 22"><div class="head"><h2>Taureni: yaungol, kas pārcēlās</h2><div class="lede"><p>~12 000 BDP centrālajā Kalimdorā. Ragi palika.</p></div></div><div class="duo">
+<figure><img src="img/yaungol.jpg" width="902" height="1040" alt="Yaungol" class="" loading="lazy" decoding="async"><figcaption>Yaungol</figcaption></figure>
+<figure><img src="img/tauren.jpg" width="1024" height="1435" alt="Taurens" class="" loading="lazy" decoding="async"><figcaption>Taurens</figcaption></figure></div><p class="cap">Yaungol; Cairne (© Blizzard Entertainment)</p><aside class="notes">Laika līnija: ap 12 200–12 000 BDP yaungol klejo pa centrālo Kalimdoru Cenāriusa vadībā; vēlāk no viņiem izveidojas taureni.</aside></section>
+<section class="slide s-pair" id="s23" data-n="23" aria-label="Slaids 23"><div class="head"><h2>Rūķi: akmens, kas kļuva par miesu</h2><div class="lede"><p>2 500 BDP pamostas Uldamanā. Dzer joprojām kā akmens.</p></div></div><div class="duo">
+<figure><img src="img/earthen.jpg" width="542" height="720" alt="Earthen" class="" loading="lazy" decoding="async"><figcaption>Earthen</figcaption></figure>
+<figure><img src="img/dwarf.jpg" width="400" height="568" alt="Rūķis" class="" loading="lazy" decoding="async"><figcaption>Rūķis</figcaption></figure></div><p class="cap">Earthen statue; Kurdran (© Blizzard Entertainment)</p><aside class="notes">Rūķi ir titānu radīto earthen pēcteči, kurus pārveidoja Miesas lāsts. Pamostas Uldamanā un dibina Haz Modanu un Dzelzskalvi (Ironforge).</aside></section>
+<section class="slide s-pair" id="s24" data-n="24" aria-label="Slaids 24"><div class="head"><h2>Gnomi: roboti, kas aizmirsa</h2><div class="lede"><p>3 000 BDP Miesas lāsts. Aiziet uz Dun Morogu un aizmirst, kas viņi bija.</p></div></div><div class="duo">
+<figure><img src="img/mechagnome.jpg" width="1024" height="1300" alt="Mehagnoms" class="" loading="lazy" decoding="async"><figcaption>Mehagnoms</figcaption></figure>
+<figure><img src="img/gnome.jpg" width="1125" height="1500" alt="Gnoms" class="" loading="lazy" decoding="async"><figcaption>Gnoms</figcaption></figure></div><p class="cap">Mimiron; Muck Plumber (© Blizzard Entertainment)</p><aside class="notes">Fakts: Miesas lāsts skar Uldamanas mehagnomus, tie kļūst par gnomiem, aiziet uz Dun Morogu un aizmirst savu izcelsmi.</aside></section>
+<section class="slide s-word dark" id="s25" data-n="25" aria-label="Slaids 25"><div class="big"><p>Un tagad orki.</p></div><aside class="notes">Pauze. Zālē ir orki. Skaties viņiem acīs.</aside></section>
+<section class="slide s-full fit-cover" id="s26" data-n="26" aria-label="Slaids 26"><div class="bleed"><img src="img/dark_portal.jpg" width="744" height="1200" alt="Gads 0: Tumšais portāls" class="" loading="lazy" decoding="async"></div><div class="panel right"><h2>Gads 0: Tumšais portāls</h2><p>Orki ierodas no Draenoras. Šeit sākas visa gadu skaitīšana.</p></div><p class="cap">Dark Portal, Glenn Rane (© Blizzard Entertainment)</p><aside class="notes">Gadi Warcraft vēsturē tiek skaitīti tieši no portāla atvēršanas: BDP (pirms) un ADP (pēc). Pat kalendārs griežas ap iebraucējiem.</aside></section>
+<section class="slide s-number has-pic" id="s27" data-n="27" aria-label="Slaids 27"><div class="num">25</div><div class="txt"><p>gadi. Tik ilgi orki ir Azerotā.</p><p>Troļļi te ir ~20 000.</p></div><div class="pic"><img src="img/thrall.jpg" width="1500" height="1400" alt="" class="" loading="lazy" decoding="async"></div><p class="cap">Thrall (© Blizzard Entertainment)</p><aside class="notes">25 no 20 000 ir 0,12 procenti. Arī Draenorā orki parādās tikai ap 800 BDP, kad troļļiem jau ir 19 000 gadu vēsture.</aside></section>
+<section class="slide s-full fit-cover" id="s28" data-n="28" aria-label="Slaids 28"><div class="bleed"><img src="img/orgrimmar.jpg" width="1177" height="1500" alt="Orgrimmara: ~2 gadi" class="" loading="lazy" decoding="async"></div><div class="panel left"><h2>Orgrimmara: ~2 gadi</h2><p>Dibināta 23. gadā pēc portāla. Jaunāka par jūsu telefonu.</p></div><p class="cap">Orgrimmar (© Blizzard Entertainment)</p><aside class="notes">Fakts: orki nodibina pastāvīgu apmetni Durotarā un galvaspilsētu nosauc Orgrima Doomhammer vārdā 23. gadā pēc portāla. World of Warcraft sākas 25. gadā.</aside></section>
+<section class="slide s-portrait" id="s29" data-n="29" aria-label="Slaids 29"><div class="pic"><img src="img/forsaken.jpg" width="624" height="832" alt="Pamestie: ~3 gadi" class="" loading="lazy" decoding="async"></div><div class="txt"><h2>Pamestie: ~3 gadi</h2><p>Silvāna tos atbrīvo 22. gadā pēc portāla. Juridiski: mazuļi.</p></div><p class="cap">Mistress of Mixtures (© Blizzard Entertainment)</p><aside class="notes">Pēc Trešā kara Silvāna Vindrunnere atbrīvo daļu nemirušo no Ķēniņa Liča varas, un tā rodas Pamestie (Forsaken). 23. gadā viņi pievienojas Hordei.</aside></section>
+<section class="slide s-chart" id="s30" data-n="30" aria-label="Slaids 30"><h2>Pēdējie 25 gadi</h2><div class="svg"><svg viewBox="0 0 1300 540" role="img" aria-label="Pēdējie 25 gadi Azerotā"><line x1="40" y1="270" x2="1260" y2="270" stroke="#EFE6D2" stroke-width="3"/><text x="70" y="314" text-anchor="middle" class="t-axis">0. g.</text><text x="300" y="314" text-anchor="middle" class="t-axis">5. g.</text><text x="530" y="314" text-anchor="middle" class="t-axis">10. g.</text><text x="760" y="314" text-anchor="middle" class="t-axis">15. g.</text><text x="990" y="314" text-anchor="middle" class="t-axis">20. g.</text><text x="1220" y="314" text-anchor="middle" class="t-axis">25. g.</text><line x1="70" y1="270" x2="70" y2="222" stroke="#3A3226" stroke-width="2"/><circle cx="70" cy="270" r="10" fill="#C2483B"/><text x="64" y="180" text-anchor="start" class="t-small" fill="#C2483B">Tumšais portāls:</text><text x="64" y="210" text-anchor="start" class="t-small" fill="#C2483B">orki ierodas</text><line x1="346" y1="270" x2="346" y2="344" stroke="#3A3226" stroke-width="2"/><circle cx="346" cy="270" r="10" fill="#C2483B"/><text x="346" y="370" text-anchor="middle" class="t-small" fill="#C2483B">Portālu iznīcina</text><line x1="438" y1="270" x2="438" y2="222" stroke="#3A3226" stroke-width="2"/><circle cx="438" cy="270" r="10" fill="#C2483B"/><text x="438" y="180" text-anchor="middle" class="t-small" fill="#C2483B">Orki internēšanas</text><text x="438" y="210" text-anchor="middle" class="t-small" fill="#C2483B">nometnēs</text><line x1="852" y1="270" x2="852" y2="344" stroke="#3A3226" stroke-width="2"/><circle cx="852" cy="270" r="10" fill="#C2483B"/><text x="852" y="370" text-anchor="middle" class="t-small" fill="#C2483B">Trals izlaužas</text><line x1="990" y1="270" x2="990" y2="222" stroke="#3A3226" stroke-width="2"/><circle cx="990" cy="270" r="10" fill="#EFE6D2"/><text x="996" y="180" text-anchor="end" class="t-small" fill="#EFE6D2">Trešais karš;</text><text x="996" y="210" text-anchor="end" class="t-small" fill="#EFE6D2">asinselfi</text><line x1="1082" y1="270" x2="1082" y2="344" stroke="#3A3226" stroke-width="2"/><circle cx="1082" cy="270" r="10" fill="#EFE6D2"/><text x="1088" y="370" text-anchor="end" class="t-small" fill="#EFE6D2">Pamestie</text><line x1="1128" y1="270" x2="1128" y2="112" stroke="#3A3226" stroke-width="2"/><circle cx="1128" cy="270" r="10" fill="#EFE6D2"/><text x="1122" y="100" text-anchor="start" class="t-small" fill="#EFE6D2">Orgrimmara</text><line x1="1220" y1="270" x2="1220" y2="434" stroke="#3A3226" stroke-width="2"/><circle cx="1220" cy="270" r="15" fill="#D4A24C"/><text x="1226" y="460" text-anchor="end" class="t-small" fill="#D4A24C">World of Warcraft:</text><text x="1226" y="490" text-anchor="end" class="t-small" fill="#D4A24C">mēs esam šeit</text></svg></div><p class="note">Viss, ko orki Azerotā piedzīvojuši, ietilpst vienā cilvēka mūžā.</p><aside class="notes">Trals izlaužas no internēšanas nometnes laikā starp 15. un 18. gadu pēc portāla.</aside></section>
+<section class="slide s-list" id="s31" data-n="31" aria-label="Slaids 31"><h2>Secinājumi</h2><ul class="facts"><li><span>Troļļi</span><b>vietējie, ~20 000 gadu</b></li><li><span>Elfi</span><b>troļļi, kas pārcēlās</b></li><li><span>Cilvēki, taureni, rūķi, gnomi</span><b>pārbūvēti</b></li><li><span>Orki</span><b>iebraucēji, 25 gadi</b></li><li><span>Pamestie</span><b>~3 gadi</b></li></ul><p class="note">Hordē vienīgie pamatiedzīvotāji ir troļļi.</p><aside class="notes">Lasīt lēnām, kā zinātniskās konferences noslēgumā.</aside></section>
+<section class="slide s-full dark fit-cover" id="s32" data-n="32" aria-label="Slaids 32"><div class="bleed"><img src="img/echo_isles.jpg" width="1500" height="844" alt="Darkspear, jūs esat mājās." class="" loading="lazy" decoding="async"></div><div class="panel left"><h2>Darkspear, jūs esat mājās.</h2><p>Visi pārējie tikai atbrauca.</p></div><p class="cap">Echo Isles (© Blizzard Entertainment)</p><aside class="notes"></aside></section>
+<section class="slide s-word" id="s33" data-n="33" aria-label="Slaids 33"><div class="big"><p>Tātad, kur pazuda laiks?</p></div><p class="sub">Troļļi to pavadīja Azerotā. Pārējie vēl tikai iekārtojas.</p><aside class="notes">Paldies. Jautājumi? Orki var jautāt pēdējie.</aside></section>
+<section class="slide s-credits" id="s34" data-n="34" aria-label="Slaids 34"><h2>Bildes un avoti</h2><p class="lede-s">Visas bildes: © Blizzard Entertainment, ņemtas no warcraft.wiki.gg un izmantotas privātam vakaram. Datumi: Warcraft wiki laika līnija (pēc „World of Warcraft: Chronicle”). Grafiki: autora.</p><ul class="credits"><li>Blizzard Entertainment, <i>Zandalari_Striker_HS.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Ordered_Azeroth.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Kil&#x27;zin_of_the_Bloodscalp_TCG.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Zuldazar.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Zandalari_crest.png</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Gurubashi_crest.png</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Amani_crest.png</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Kalimdor_Chronicle.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Zin-Azshari.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Selective_Breeder_HS.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Trinity.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Great_Sundering_Suramar_cinematic.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Highborne_Sorcerer_HS.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Quel&#x27;Thalas.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Forest_troll_character_spot_illustation.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Ranger_General_Sylvanas_HS.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Zul&#x27;Aman_-_Midnight.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Blood_elf_Midnight_character_spotlight_-_Cropped.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Victorious_Vrykul_HS.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Cariel_Roame.png</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Yaungol.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Cairne_Mercenaries_1.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Earthen_Statue.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Kurdran_Fire_and_Iron.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Mimiron,_the_Mastermind.png</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Muck_Plumber_HS.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Dark_Portal_Art_Glenn_Rane.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Exploring_Azeroth_-_Orgrimmar.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Mistress_of_Mixtures_HS.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Echo_Isles_Cata.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Thrall_-_The_War_Within.png</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Durotar3.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li><li>Blizzard Entertainment, <i>Queen_Azshara_HS.jpg</i>, © Blizzard Entertainment, via warcraft.wiki.gg</li></ul><aside class="notes">Bilžu autori un licences.</aside></section>
+</div></div>
+<div class="progress" id="progress"></div>
+<div class="count" id="count"></div>
+<div class="help">← → slaidi · F pilnekrāns · N piezīmes · cipars + Enter: uz slaidu</div>
+<div class="notes-panel" id="notes" aria-live="polite"></div>
+<script>
+(() => {
+  const deck = document.getElementById('deck');
+  const slides = [...deck.querySelectorAll('.slide')];
+  const total = slides.length;
+  let cur = 0, typed = '', uiTimer;
+
+  function fit() {
+    const s = Math.min(innerWidth / 1600, innerHeight / 900);
+    deck.style.transform = `translate(-50%,-50%) scale(${s})`;
+  }
+
+  function warm(i) {
+    for (let k = i - 1; k <= i + 2; k++) {
+      const sl = slides[k];
+      if (sl) sl.querySelectorAll('img[loading="lazy"]').forEach(im => { im.loading = 'eager'; });
+    }
+  }
+
+  function show(i, push = true) {
+    i = Math.max(0, Math.min(total - 1, i));
+    slides[cur].classList.remove('on');
+    cur = i;
+    slides[cur].classList.add('on');
+    warm(cur);
+    document.getElementById('progress').style.width = ((cur + 1) / total * 100) + '%';
+    document.getElementById('count').textContent = `${cur + 1} / ${total}`;
+    const n = slides[cur].querySelector('.notes');
+    document.getElementById('notes').innerHTML = `<b>${cur + 1}.</b>` + (n ? n.innerHTML : '');
+    if (push) history.replaceState(null, '', '#' + (cur + 1));
+  }
+
+  function poke() {
+    document.body.classList.add('ui');
+    clearTimeout(uiTimer);
+    uiTimer = setTimeout(() => document.body.classList.remove('ui'), 1800);
+  }
+
+  addEventListener('keydown', ev => {
+    if (ev.metaKey || ev.ctrlKey || ev.altKey) return;
+    const k = ev.key;
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(k) && !(k === 'Enter' && typed)) { ev.preventDefault(); show(cur + 1); }
+    else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(k)) { ev.preventDefault(); show(cur - 1); }
+    else if (k === 'Home') show(0);
+    else if (k === 'End') show(total - 1);
+    else if (k === 'f' || k === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => {}); }
+    else if (k === 'n' || k === 'N') document.body.classList.toggle('show-notes');
+    else if (/^[0-9]$/.test(k)) { typed += k; poke(); document.getElementById('count').textContent = '→ ' + typed; return; }
+    if (k === 'Enter' && typed) { ev.preventDefault(); show(parseInt(typed, 10) - 1); }
+    if (k !== 'Shift') typed = '';
+  });
+
+  deck.addEventListener('click', ev => {
+    if (ev.target.closest('a')) return;
+    const r = deck.getBoundingClientRect();
+    show(ev.clientX < r.left + r.width * 0.3 ? cur - 1 : cur + 1);
+  });
+
+  let sx = null;
+  addEventListener('touchstart', ev => { sx = ev.touches[0].clientX; }, { passive: true });
+  addEventListener('touchend', ev => {
+    if (sx === null) return;
+    const dx = ev.changedTouches[0].clientX - sx;
+    if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  });
+
+  addEventListener('mousemove', poke);
+  addEventListener('resize', fit);
+  addEventListener('hashchange', () => show((parseInt(location.hash.slice(1), 10) || 1) - 1, false));
+  fit();
+  slides.forEach(s => s.classList.remove('on'));
+  cur = 0;
+  show((parseInt(location.hash.slice(1), 10) || 1) - 1, false);
+})();
+</script>
+</body>
+</html>

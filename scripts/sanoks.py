@@ -1,57 +1,19 @@
 #!/usr/bin/env python3
-"""Saliek index.html no slaidu saraksta zemāk.
+"""„Saņoka piedzīvojumi”: satīra par to, kā Puškins kļuva par Dimā.
 
-Palaid: python3 scripts/build.py
-Katrs slaids ir viens S(...) izsaukums: izkārtojums, īss teksts un runātāja piezīmes.
-Slaidā paliek viena doma, viss pārējais iet piezīmēs (taustiņš N).
+Palaid: python3 scripts/sanoks.py  →  sanoks/index.html
 """
-import html
 import json
 import os
 
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SIZES = json.load(open(os.path.join(ROOT, "img/sizes.json")))
-CREDITS = json.load(open(os.path.join(ROOT, "data/credits.json")))
-ORIG = {int(k): v for k, v in json.load(open(os.path.join(ROOT, "data/orig_notes.json"))).items()}
+from deck import *  # noqa: F401,F403
+import deck
 
-e = html.escape
-SLIDES = []
-
-
-def S(kind, **kw):
-    SLIDES.append((kind, kw))
-
-
-def img(key, alt="", cls="", eager=False):
-    w, h = SIZES[key]
-    load = "eager" if eager else "lazy"
-    return f'<img src="img/{key}.jpg" width="{w}" height="{h}" alt="{e(alt)}" class="{cls}" loading="{load}" decoding="async">'
-
-
-def cap(text):
-    return f'<p class="cap">{e(text)}</p>' if text else ""
-
-
-def para(text):
-    return "".join(f"<p>{e(t)}</p>" for t in text.split("\n")) if text else ""
+init("sanoks")
+ORIG = {int(k): v for k, v in json.load(open(os.path.join(deck.DIR, "data/orig_notes.json"))).items()}
 
 
 # ---------------------------------------------------------------- grafiki (SVG)
-
-INK, PAPER, RED, MUTED, LINE, GOLD = "#1B1A17", "#F4EFE6", "#8C2F2B", "#5F574C", "#D8CDB8", "#B8862E"
-
-
-def wrap(t, n):
-    words, line, lines = t.split(), "", []
-    for w in words:
-        if line and len(line + " " + w) > n:
-            lines.append(line)
-            line = w
-        else:
-            line = (line + " " + w).strip()
-    lines.append(line)
-    return lines
-
 
 def svg_generosity():
     rows = [("Parādi, ko nomaksā cars", 140000, "~140 000 rubļu, vienreiz"),
@@ -403,77 +365,8 @@ S("word", text="Katrs fakts bija patiess.\nNepatiesa bija tikai saikne starp tie
 S("word", text="Sašam tas patiktu.\nAbiem Sašām.", sub="Paldies!",
   notes="Ja paliek laiks, vēl viena strofa no „Ruslana un Ludmilas”.")
 
-S("credits")
+S("credits", lede="Visas bildes no Wikimedia Commons. Kartes un dueļa shēma: autora zīmējumi.")
 
 
-# ---------------------------------------------------------------- HTML
 
-def render(i, kind, kw):
-    n = i + 1
-    notes = kw.get("notes", "")
-    cls = " dark" if kw.get("dark") else ""
-    t = kw.get("title", "")
-    a = ""
-    if kind == "title":
-        a = f'''<div class="work">{img(kw["main"], "Puškina portrets", eager=True)}</div>
-<div class="other">{img(kw["other"], "Ruslans un Ludmila", eager=True)}</div>
-<h1 class="title">{e(t)}</h1><div class="context">{para(kw["text"])}<p class="by">{e(kw["by"])}</p></div>{cap(kw["credit"])}'''
-    elif kind == "number":
-        pic = f'<div class="pic">{img(kw["img"], "")}</div>' if kw.get("img") else ""
-        if pic:
-            cls += " has-pic"
-        a = f'<div class="num">{e(kw["n"])}</div><div class="txt">{para(kw["text"])}</div>{pic}{cap(kw.get("credit", ""))}'
-    elif kind == "portrait":
-        a = f'<div class="pic">{img(kw["img"], t)}</div><div class="txt"><h2>{e(t)}</h2>{para(kw.get("text", ""))}</div>{cap(kw.get("credit", ""))}'
-    elif kind == "full":
-        fit = kw.get("fit", "cover")
-        side = kw.get("side", "left")
-        cls += f" fit-{fit}"
-        body = para(kw.get("text", ""))
-        txt = f'<div class="panel {side}"><h2>{e(t)}</h2>{body}</div>' if t else ""
-        pos = f' style="object-position:{kw["pos"]}"' if kw.get("pos") else ""
-        a = f'<div class="bleed">{img(kw["img"], t).replace("<img ", "<img" + pos + " ", 1)}</div>{txt}{cap(kw.get("credit", ""))}'
-    elif kind == "word":
-        sub = f'<p class="sub">{e(kw["sub"])}</p>' if kw.get("sub") else ""
-        a = f'<div class="big">{para(kw["text"])}</div>{sub}'
-    elif kind == "gallery":
-        figs = "".join(f'<figure>{img(k, nm)}<figcaption><b>{e(nm)}</b><span>{e(r)}</span></figcaption></figure>' for k, nm, r in kw["items"])
-        a = f'<h2>{e(t)}</h2><div class="row">{figs}</div>{cap(kw.get("credit", ""))}'
-    elif kind == "pair":
-        (ka, na), (kb, nb) = kw["a"], kw["b"]
-        extra = para(kw.get("text", ""))
-        lede = f'<div class="lede">{extra}</div>' if extra else ""
-        a = f'''<div class="head"><h2>{e(t)}</h2>{lede}</div><div class="duo">
-<figure>{img(ka, na)}<figcaption>{e(na)}</figcaption></figure>
-<figure>{img(kb, nb)}<figcaption>{e(nb)}</figcaption></figure></div>{cap(kw.get("credit", ""))}'''
-    elif kind == "chart":
-        note = f'<p class="note">{e(kw["note"])}</p>' if kw.get("note") else ""
-        a = f'<h2>{e(t)}</h2><div class="svg">{kw["svg"]}</div>{note}'
-    elif kind == "chain":
-        a = f'<h2>{e(t)}</h2>{kw["html"]}'
-    elif kind == "salon":
-        a = f'''<div class="work">{img(kw["main"], t)}</div><div class="other">{img(kw["other"], kw.get("other_alt", ""))}</div>
-<h2 class="title">{e(t)}</h2><div class="context">{para(kw.get("text", ""))}</div>{cap(kw.get("credit", ""))}'''
-    elif kind == "list":
-        rows = "".join(f'<li><span>{e(k)}</span><b>{e(v)}</b></li>' for k, v in kw["rows"])
-        a = f'<h2>{e(t)}</h2><ul class="facts">{rows}</ul><p class="note">{e(kw.get("note", ""))}</p>'
-    elif kind == "credits":
-        items = "".join(f'<li>{e(c["artist"] or "Nezināms autors")}, <i>{e(c["file"])}</i>, {e(c["license"])}</li>' for c in CREDITS.values())
-        a = ('<h2>Bildes un avoti</h2><p class="lede-s">Visas bildes no Wikimedia Commons. Kartes un dueļa shēma: autora zīmējumi. '
-             '</p>'
-             f'<ul class="credits">{items}</ul>')
-        notes = "Bilžu autori un licences."
-    return (f'<section class="slide s-{kind}{cls}" id="s{n}" data-n="{n}" aria-label="Slaids {n}">'
-            f'{a}<aside class="notes">{e(notes)}</aside></section>')
-
-
-def main():
-    body = "\n".join(render(i, k, kw) for i, (k, kw) in enumerate(SLIDES))
-    tpl = open(os.path.join(ROOT, "scripts/template.html")).read()
-    out = tpl.replace("<!--SLIDES-->", body).replace("{{COUNT}}", str(len(SLIDES)))
-    open(os.path.join(ROOT, "index.html"), "w").write(out)
-    print(f"{len(SLIDES)} slaidi -> index.html")
-
-
-if __name__ == "__main__":
-    main()
+build("Saņoka piedzīvojumi", "Katrs fakts ir patiess. Nepatiesa ir tikai saikne starp tiem.", "img/kiprensky.jpg")
