@@ -25,8 +25,8 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#0d0c0b;overflow:hidden}
 body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
-.stage{position:fixed;inset:0;display:grid;place-items:center}
-.deck{position:relative;width:1600px;height:900px;transform-origin:center;flex:none}
+.stage{position:fixed;inset:0;overflow:hidden}
+.deck{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;transform:translate(-50%,-50%)}
 .slide{position:absolute;inset:0;background:var(--paper);color:var(--ink);padding:72px 88px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
 .slide.on{opacity:1;visibility:visible;transition:opacity .35s ease}
 @media (prefers-reduced-motion:reduce){.slide,.slide.on{transition:none}}
@@ -181,7 +181,7 @@ body.ui .help{opacity:1}
 <h2 class="title">Pat dekorācijas nenomainīja</h2><div class="context"><p>1828: „Oņegina” 6. nodaļā dzejnieks krīt duelī. Ziema, sniegs, greizsirdība.</p><p>1837: tas pats.</p></div><p class="cap">I. Repins, „Oņegina un Ļenska duelis”, 1899</p><aside class="notes">Ļenskis izaicina Oņeginu, jo tas vārda dienas ballē dejo ar Olgu. Scenārijs gatavs, atlika tikai nospēlēt. Starp abiem notikumiem ir astoņi gadi un desmit mēneši.</aside></section>
 <section class="slide s-full dark fit-contain" id="s23" data-n="23" aria-label="Slaids 23"><div class="bleed"><img src="img/deathmask.jpg" width="640" height="480" alt="Ja nu Saša nenomira?" class="" loading="lazy" decoding="async"></div><div class="panel left"><h2>Ja nu Saša nenomira?</h2></div><p class="cap">Puškina nāves maska</p><aside class="notes">Šeit pirmo reizi skaļi pateikt hipotēzi: ja nu Saša nenomira? Pauze. Nākamais slaids.</aside></section>
 <section class="slide s-list" id="s24" data-n="24" aria-label="Slaids 24"><h2>Ja tā bija izrāde, Saša ir ģēnijs</h2><ul class="facts"><li><span>Parādi</span><b>nomaksā cars</b></li><li><span>Ģimene</span><b>saņem pensiju</b></li><li><span>Cenzors un uzraudzība</span><b>beidzas vienā dienā</b></li><li><span>Eiropa</span><b>beidzot vaļā</b></li></ul><p class="note">Katra rinda ir dokumentēts fakts. Virsraksts ir pieņēmums. Mēs tikai uzdodam jautājumus.</p><aside class="notes">Lielais pagrieziens. Līdz šim zāle domāja, ka klausās lekciju par Puškinu.</aside></section>
-<section class="slide s-full dark fit-cover" id="s25" data-n="25" aria-label="Slaids 25"><div class="bleed"><img src="img/dumas_nadar.jpg" width="1062" height="1400" alt="Tikmēr Parīzē…" class="" loading="lazy" decoding="async"></div><div class="panel right"><h2>Tikmēr Parīzē…</h2><p>Arī Aleksandrs. Arī sprogains. Arī parādos.</p></div><p class="cap">Nadārs, 1855</p><aside class="notes">Dimā mirst 1870. gada 5. decembrī, 68 gadu vecumā. Jautājums zālei: vai viens cilvēks var uzrakstīt tūkstoš sējumu? Atbilde būs beigās.</aside></section>
+<section class="slide s-full dark fit-cover" id="s25" data-n="25" aria-label="Slaids 25"><div class="bleed"><img style="object-position:50% 12%" src="img/dumas_nadar.jpg" width="1062" height="1400" alt="Tikmēr Parīzē…" class="" loading="lazy" decoding="async"></div><div class="panel right"><h2>Tikmēr Parīzē…</h2><p>Arī Aleksandrs. Arī sprogains. Arī parādos.</p></div><p class="cap">Nadārs, 1855</p><aside class="notes">Dimā mirst 1870. gada 5. decembrī, 68 gadu vecumā. Jautājums zālei: vai viens cilvēks var uzrakstīt tūkstoš sējumu? Atbilde būs beigās.</aside></section>
 <section class="slide s-pair" id="s26" data-n="26" aria-label="Slaids 26"><div class="head"><h2>Noskuj bakenbārdas. Uzaudzē ūsas.</h2></div><div class="duo">
 <figure><img src="img/tropinin.jpg" width="1287" height="1400" alt="Puškins, 1827" class="" loading="lazy" decoding="async"><figcaption>Puškins, 1827</figcaption></figure>
 <figure><img src="img/dumas_young.jpg" width="1098" height="1400" alt="Dimā, 1829" class="" loading="lazy" decoding="async"><figcaption>Dimā, 1829</figcaption></figure></div><p class="cap">V. Tropiņins; A. Devērija</p><aside class="notes">Poperečnija versija: Puškins vienkārši nodzina bakenbārdas un uzaudzēja ūsas. Fotogrāfiju nav, pirkstu nospiedumu nav, kurš pārbaudīs?</aside></section>
@@ -236,7 +236,7 @@ body.ui .help{opacity:1}
 
   function fit() {
     const s = Math.min(innerWidth / 1600, innerHeight / 900);
-    deck.style.transform = `scale(${s})`;
+    deck.style.transform = `translate(-50%,-50%) scale(${s})`;
   }
 
   function warm(i) {

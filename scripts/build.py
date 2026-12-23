@@ -295,7 +295,7 @@ S("list", title="Ja tā bija izrāde, Saša ir ģēnijs",
   note="Katra rinda ir dokumentēts fakts. Virsraksts ir pieņēmums. Mēs tikai uzdodam jautājumus.", notes=ORIG[16])
 
 S("full", img="dumas_nadar", title="Tikmēr Parīzē…", text="Arī Aleksandrs. Arī sprogains. Arī parādos.",
-  credit="Nadārs, 1855", dark=True, side="right", notes=ORIG[17])
+  credit="Nadārs, 1855", dark=True, side="right", pos="50% 12%", notes=ORIG[17])
 
 S("pair", a=("tropinin", "Puškins, 1827"), b=("dumas_young", "Dimā, 1829"),
   title="Noskuj bakenbārdas. Uzaudzē ūsas.",
@@ -428,7 +428,8 @@ def render(i, kind, kw):
         cls += f" fit-{fit}"
         body = para(kw.get("text", ""))
         txt = f'<div class="panel {side}"><h2>{e(t)}</h2>{body}</div>' if t else ""
-        a = f'<div class="bleed">{img(kw["img"], t)}</div>{txt}{cap(kw.get("credit", ""))}'
+        pos = f' style="object-position:{kw["pos"]}"' if kw.get("pos") else ""
+        a = f'<div class="bleed">{img(kw["img"], t).replace("<img ", "<img" + pos + " ", 1)}</div>{txt}{cap(kw.get("credit", ""))}'
     elif kind == "word":
         sub = f'<p class="sub">{e(kw["sub"])}</p>' if kw.get("sub") else ""
         a = f'<div class="big">{para(kw["text"])}</div>{sub}'

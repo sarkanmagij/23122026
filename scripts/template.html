@@ -25,8 +25,8 @@
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:#0d0c0b;overflow:hidden}
 body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
-.stage{position:fixed;inset:0;display:grid;place-items:center}
-.deck{position:relative;width:1600px;height:900px;transform-origin:center;flex:none}
+.stage{position:fixed;inset:0;overflow:hidden}
+.deck{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:center;transform:translate(-50%,-50%)}
 .slide{position:absolute;inset:0;background:var(--paper);color:var(--ink);padding:72px 88px;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
 .slide.on{opacity:1;visibility:visible;transition:opacity .35s ease}
 @media (prefers-reduced-motion:reduce){.slide,.slide.on{transition:none}}
@@ -169,7 +169,7 @@ body.ui .help{opacity:1}
 
   function fit() {
     const s = Math.min(innerWidth / 1600, innerHeight / 900);
-    deck.style.transform = `scale(${s})`;
+    deck.style.transform = `translate(-50%,-50%) scale(${s})`;
   }
 
   function warm(i) {
