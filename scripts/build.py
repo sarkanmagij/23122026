@@ -210,32 +210,32 @@ S("title", main="kiprensky", other="ruslan_cover", title="Aleksandrs Sergejevič
   credit="O. Kiprenskis, 1827", notes=ORIG[0])
 
 S("word", text="Lai saprastu Puškinu,\njāsāk 1697. gadā.", sub="Ar Pēteri I", dark=True,
-  notes="Poperečnija „Реальная история” sērija sākas tieši tā: pirms Puškina vispirms Pēteris I. Iedvesma: Daņila Poperečnijs (2016–2017).")
+  notes="Bez Pētera Puškina noslēpumu nevar saprast. Tāpēc sāksim ar viņu.")
 
 S("pair", a=("peter_young", "Pēteris I, 1698"), b=("peter_old", "Pēteris I, 1717"),
   title="Aizbrauc uz Eiropu. Atgriežas kāds cits.",
   credit="G. Knellers, 1698; Ž.-M. Natjē, 1717",
-  notes="Lielā sūtniecība 1697–1698. Konspirologi: aizbrauca jauns, gudrs patriots, atgriezās izskatīties pēc 40 gadiem, ar citu kājas izmēru, aizmirsis krievu valodu. Fakts: Knellera portrets tapis Anglijā 1698. gadā, Natjē 1717. gadā. Kas notiek ar cilvēku 19 gados, katrs var spriest pats.")
+  notes="Lielā sūtniecība 1697–1698. Aizbrauca jauns, gudrs patriots, atgriezās izskatīties pēc 40 gadiem, ar citu kājas izmēru, aizmirsis krievu valodu. Es tikai salieku portretus blakus. (Fakts: Knellera portrets tapis Anglijā 1698. gadā, Natjē 1717. gadā, starpā 19 gadi. Par to klusējam.)")
 
 S("portrait", img="evdokia", title="Atgriežas, un sievu uzreiz uz klosteri",
   text="Jevdokija Lopuhina, 1698. Pirms tam viņš rakstīja, ka ilgojas.", credit="Nezināms autors, 18. gs.",
-  notes="Fakts: 1698. gadā Pēteris piespiež Jevdokiju iet klosterī. Konspirologi: īstais Pēteris to nekad nebūtu darījis.")
+  notes="Fakts: 1698. gadā Pēteris piespiež Jevdokiju iet klosterī. Īstais Pēteris to nekad nebūtu darījis. Es esmu pārliecināts.")
 
 S("pair", a=("menshikov", "Aleksandrs Menšikovs"), b=("newton", "Īzaks Ņūtons"),
   title="1714: Menšikovs kļūst par Londonas Karaliskās biedrības biedru",
-  text="Vēstuli paraksta Ņūtons. Par ko? Konspirologi zina.",
+  text="Vēstuli paraksta Ņūtons. Par ko? Es zinu.",
   credit="Nezināms autors (Metropolitēna muzejs, CC0); G. Knellers, 1689",
-  notes="Fakts: Menšikovu tiešām 1714. gadā uzņēma Karaliskajā biedrībā, un vēstuli parakstīja Ņūtons kā prezidents. Poperečnija versija: Menšikovs vadīja dubultnieku Eiropas slepenās ložas uzdevumā.")
+  notes="Fakts: Menšikovu tiešām 1714. gadā uzņēma Karaliskajā biedrībā, un vēstuli parakstīja Ņūtons kā prezidents. Kā es to redzu: Menšikovs vadīja dubultnieku Eiropas slepenās ložas uzdevumā.")
 
 S("portrait", img="ironmask", title="1698: Bastīlijā ieved ieslodzīto maskā",
-  text="Tas pats gads, kad Pēteris atgriežas. Konspirologi: tas ir īstais Pēteris. Atcerieties šo masku.",
+  text="Tas pats gads, kad Pēteris atgriežas. Jo tas ir īstais Pēteris. Atcerieties šo masku.",
   credit="Š. Laplants pēc A. de Nēvila",
   notes="Fakts: ieslodzītais ar masku (melna samta, nevis dzelzs) Bastīlijā nonāk 1698. gada septembrī. Kurš par viņu uzrakstīja romānu, atklāsim vēlāk (Dimā, „Vikonts de Braželons”, 1847–1850).")
 
 S("portrait", img="gannibal", title="Pētera audzēknis Ābrams Hanibals",
   text="Dzimis Āfrikā, bērnībā atvests pie Pētera I. Beidz kā ģenerālanšefs. Un viņa mazmazdēls ir… Saša.",
   credit="A. Hanibala krūšutēls Petrovskā (foto: Ludushka, CC BY-SA 3.0)",
-  notes=ORIG[3] + " Māte Nadežda Hanibala (1775–1836) ir Hanibala mazmeita. Poperečnijs: tieši tāpēc Puškins no paša sākuma zināja, ka Pēteri nomainīja. Par vecvectēvu Saša sāk romānu „Pētera Lielā moris”. Nepabeidz. Pazīstama sajūta.")
+  notes=ORIG[3] + " Māte Nadežda Hanibala (1775–1836) ir Hanibala mazmeita. Tieši tāpēc Puškins no paša sākuma zināja, ka Pēteri nomainīja. Par vecvectēvu Saša sāk romānu „Pētera Lielā moris”. Nepabeidz. Pazīstama sajūta.")
 
 S("number", n="20", text="gadu vecumā viņš pabeidz „Ruslanu un Ludmilu”.\nKo 20 gados izdarīji tu? Tieši tā. Turpinām.",
   img="ruslan_cover", credit="Pirmā izdevuma titullapa, 1820", notes=ORIG[1])
@@ -287,7 +287,7 @@ S("full", img="duel_plan", fit="contain", title="Noteikumi rakstiski, kā piekl�
   notes="Noteikumus sekundanti pieraksta ap 14.30. Laiks: „piektā stunda”. Vieta: aiz Komandanta vasarnīcas.")
 
 S("number", n="46 h", text="no šāviena līdz nāvei.\nPaspēj atvadīties un apmainīties zīmītēm ar caru.",
-  notes=ORIG[12] + " Konspirologi (Poperečnijs) jautā: kurš ar lodi vēderā divas dienas raksta zīmītes?")
+  notes=ORIG[12] + " Un tagad padomājiet: kurš ar lodi vēderā divas dienas raksta zīmītes?")
 
 S("chart", title="Cars, kurš viņu cenzēja, samaksā visu", svg=svg_generosity(),
   note="Arī darbus izdod uz valsts rēķina. Dzīvam Sašam tādas paketes nebija.",
@@ -315,12 +315,12 @@ S("full", img="deathmask", fit="contain", title="Ja nu Saša nenomira?", dark=Tr
 S("list", title="Ja tā bija izrāde, Saša ir ģēnijs",
   rows=[("Parādi", "nomaksā cars"), ("Ģimene", "saņem pensiju"), ("Cenzors un uzraudzība", "beidzas vienā dienā"),
         ("Eiropa", "beidzot vaļā")],
-  note="Katra rinda ir dokumentēts fakts. Virsraksts ir pieņēmums. Mēs tikai uzdodam jautājumus.", notes=ORIG[16])
+  note="Katra rinda ir dokumentēts fakts. Es tikai uzdodu jautājumus.", notes=ORIG[16])
 
 S("portrait", img="pushkin_drawing", title="Puškins, cara aģents",
   text="Trimdas ir aizsegs. Kurš vēl runā franciski kā dzimtajā valodā un prot rakstīt romānus?",
   credit="A. Puškina zīmējums manuskriptā",
-  notes="Poperečnija versija: dumpinieka tēls bija kopīgi ar Nikolaju I izdomāts, lai izskaidrotu prombūtni. Īstenībā Saša bija misijās.")
+  notes="Dumpinieka tēls bija kopīgi ar Nikolaju I izdomāts, lai izskaidrotu prombūtni. Īstenībā Saša bija misijās.")
 
 S("full", img="dumas_nadar", title="Tikmēr Parīzē…", text="Arī Aleksandrs. Arī sprogains. Arī parādos.",
   credit="Nadārs, 1855", dark=True, side="right", pos="50% 12%", notes=ORIG[17])
@@ -328,7 +328,7 @@ S("full", img="dumas_nadar", title="Tikmēr Parīzē…", text="Arī Aleksandrs.
 S("pair", a=("tropinin", "Puškins, 1827"), b=("dumas_young", "Dimā, 1829"),
   title="Noskuj bakenbārdas. Uzaudzē ūsas.",
   credit="V. Tropiņins; A. Devērija",
-  notes="Poperečnija versija: Puškins vienkārši nodzina bakenbārdas un uzaudzēja ūsas. Fotogrāfiju nav, pirkstu nospiedumu nav, kurš pārbaudīs?")
+  notes="Puškins vienkārši nodzina bakenbārdas un uzaudzēja ūsas. Fotogrāfiju nav, pirkstu nospiedumu nav, kurš pārbaudīs?")
 
 S("chart", title="Vai nu ģēnijs, vai viņu ir vairāki", svg=svg_volumes(),
   note="Tūkstoš sējumu viņam piedēvē. Atbilde būs beigās.",
@@ -337,7 +337,7 @@ S("chart", title="Vai nu ģēnijs, vai viņu ir vairāki", svg=svg_volumes(),
 S("chart", title="Slavenākie romāni: tikai pēc 1837. gada", svg=svg_dumas_works(),
   note="Līdz 1837. gadam Dimā ir dramaturgs. Lielie romāni sākas 1840. gados.", notes=ORIG[18])
 
-S("chart", title="Viens beidz maiņu, otrs sāk", svg=svg_shift(), note="Mēs neko neapgalvojam.",
+S("chart", title="Viens beidz maiņu, otrs sāk", svg=svg_shift(), note="Es neko neapgalvoju.",
   notes="Puškina pēdējais lielais darbs „Kapteiņa meitiņa” iznāk 1836. gadā.")
 
 S("salon", main="dantes_rock", other="dantes", title="d’Anthès → Dantès",
@@ -347,10 +347,10 @@ S("salon", main="dantes_rock", other="dantes", title="d’Anthès → Dantès",
 S("full", img="chateau_if", title="Izbēg no cietokšņa mirušā vietā",
   text="Edmons Dantess pamet If cietoksni līķa maisā un atgriežas ar citu vārdu. Tīrā izdoma, protams.",
   credit="If cietoksnis (foto: Marian78ro, CC BY-SA 4.0)",
-  notes="Poperečnijs: Puškins romānā vienkārši apraksta, kā pats aizlaidās, izliekoties par mirušu.")
+  notes="Puškins romānā vienkārši apraksta, kā pats aizlaidās, izliekoties par mirušu.")
 
 S("chain", title="Viss savienojas", html=chain_html(),
-  notes="Šeit lēnām savelc visu kopā. Poperečnija loģika: Puškins zina par Pētera nomaiņu, strādā caram, un kā Dimā raksta par masku tā, lai visi domātu par karaļa dvīni.")
+  notes="Šeit lēnām savelc visu kopā: Puškins zina par Pētera nomaiņu, strādā caram, un kā Dimā raksta par masku tā, lai visi domātu par karaļa dvīni.")
 
 S("portrait", img="pushkin_doodle", title="1840: Dimā raksta par dekabristiem",
   text="„Paukošanas skolotājs”. Detaļas kā cilvēkam, kurš pats tur bijis. Nikolajs I grāmatu aizliedz.",
@@ -358,7 +358,7 @@ S("portrait", img="pushkin_doodle", title="1840: Dimā raksta par dekabristiem",
   notes=ORIG[20] + " Puškina liceja draugi Puščins un Kihelbekers bija dekabristi.")
 
 S("number", n="1839", text="gadā izgudro dagerotipu. Puškina fotogrāfiju nav.\nĻoti ērti.",
-  notes="Poperečnijs: fotogrāfiju nav, DNS nav, pirkstu nospiedumu nav. Ko viņam Parīzē teiks? „Jūs esat līdzīgs Puškina portretam”? „Jā, man visi tā saka.”")
+  notes="Fotogrāfiju nav, DNS nav, pirkstu nospiedumu nav. Ko viņam Parīzē teiks? „Jūs esat līdzīgs Puškina portretam”? „Jā, man visi tā saka.”")
 
 S("salon", main="caucase", other="map_dumas", title="1855: mirst Nikolajs I. 1858: Dimā brauc uz Krieviju",
   text="„Pirmo reizi”. Pēterburga, Maskava, Volga, Kaukāzs. Tiflisas pirtis, kuras Puškins slavēja 1829. gadā.",
@@ -369,20 +369,20 @@ S("pair", a=("kiprensky", "Aleksandrs Puškins"), b=("dumas_nadar", "Aleksandrs 
   title="Divi Sašas, viena seja", text="Vecuma starpība: trīs gadi. Vienā telpā kopā nav manīti.",
   credit="O. Kiprenskis, 1827; Nadārs, 1855", notes=ORIG[22])
 
-S("chart", title="Saliekam blakus un neko neapgalvojam", svg=svg_venn(), notes=ORIG[23])
+S("chart", title="Saliekam blakus. Es neko neapgalvoju.", svg=svg_venn(), notes=ORIG[23])
 
 S("pair", a=("gannibal", "Ābrams Hanibals"), b=("general_dumas", "Tomā Aleksandrs Dimā"),
   title="Ģenerālis ar Āfrikas saknēm. Abiem.",
   credit="Krūšutēls (foto: Ludushka, CC BY-SA 3.0); O. Pišā",
-  notes="Tomā Aleksandrs Dimā (1762–1806), dzimis Sandomingo, verdzībā turētas afrikānietes dēls, Francijas armijas pirmais melnādainais ģenerālis. Poperečnijs: Dimā pats jaucās, vai melnādains bija vecvectēvs, vecmāmiņa vai vectēvs.")
+  notes="Tomā Aleksandrs Dimā (1762–1806), dzimis Sandomingo, verdzībā turētas afrikānietes dēls, Francijas armijas pirmais melnādainais ģenerālis. Un Dimā pats jaucās, vai melnādains bija vecvectēvs, vecmāmiņa vai vectēvs.")
 
 S("salon", main="musketeers", other="ruslan_cover", title="Lasīju abus. Tā ir viena roka.",
   text="Četri jātnieki ceļā. Nolaupītā skaistule. Ļaundaris. Dueļi un nodevība.",
   credit="Ž. Ijuo pēc M. Leluāra, „Trīs musketieri”; „Ruslans un Ludmila”, 1820", other_alt="Ruslans un Ludmila",
   notes=ORIG[24])
 
-S("word", text="„Saša, tu man vajadzīgs Parīzē.\nTikai šoreiz bez trimdas.”", sub="Nikolajs I, 1837. gads (konspirologu rekonstrukcija)", dark=True,
-  notes="Poperečnija kulminācija: cars piedāvā inscenēt nāvi duelī. Puškins: „Vai varu mirt, aizstāvot sievietes godu? Un pagaidīsim, lai paspēju uzrakstīt dzejoļus ar mājieniem par savu nāvi.” Ideāla aiziešana no laulības ar attaisnojumu „esmu vajadzīgs valstij”. Kāpēc neviens par to nerunā? Puškins ir tautas dārgums, neviens neriskēs.")
+S("word", text="„Saša, tu man vajadzīgs Parīzē.\nTikai šoreiz bez trimdas.”", sub="Nikolajs I, 1837. gads", dark=True,
+  notes="Kulminācija: cars piedāvā inscenēt nāvi duelī. Puškins: „Vai varu mirt, aizstāvot sievietes godu? Un pagaidīsim, lai paspēju uzrakstīt dzejoļus ar mājieniem par savu nāvi.” Ideāla aiziešana no laulības ar attaisnojumu „esmu vajadzīgs valstij”. Kāpēc neviens par to nerunā? Puškins ir tautas dārgums, neviens neriskēs.")
 
 S("word", text="Faktu pārbaude", dark=True, sub="Sliktā ziņa: Saša tomēr nomira")
 
@@ -460,7 +460,7 @@ def render(i, kind, kw):
     elif kind == "credits":
         items = "".join(f'<li>{e(c["artist"] or "Nezināms autors")}, <i>{e(c["file"])}</i>, {e(c["license"])}</li>' for c in CREDITS.values())
         a = ('<h2>Bildes un avoti</h2><p class="lede-s">Visas bildes no Wikimedia Commons. Kartes un dueļa shēma: autora zīmējumi. '
-             'Iedvesma stāstam: Daņila Poperečnija „Реальная история” (YouTube, 2016–2017).</p>'
+             '</p>'
              f'<ul class="credits">{items}</ul>')
         notes = "Bilžu autori un licences."
     return (f'<section class="slide s-{kind}{cls}" id="s{n}" data-n="{n}" aria-label="Slaids {n}">'
