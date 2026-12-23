@@ -209,6 +209,34 @@ S("title", main="kiprensky", other="ruslan_cover", title="Aleksandrs Sergejevič
   text="Dzīve un daiļrade. 1799–1837.", by="Igors Uhaņs · 2026. gada 23. decembris",
   credit="O. Kiprenskis, 1827", notes=ORIG[0])
 
+S("word", text="Lai saprastu Puškinu,\njāsāk 1697. gadā.", sub="Ar Pēteri I", dark=True,
+  notes="Poperečnija „Реальная история” sērija sākas tieši tā: pirms Puškina vispirms Pēteris I. Iedvesma: Daņila Poperečnijs (2016–2017).")
+
+S("pair", a=("peter_young", "Pēteris I, 1698"), b=("peter_old", "Pēteris I, 1717"),
+  title="Aizbrauc uz Eiropu. Atgriežas kāds cits.",
+  credit="G. Knellers, 1698; Ž.-M. Natjē, 1717",
+  notes="Lielā sūtniecība 1697–1698. Konspirologi: aizbrauca jauns, gudrs patriots, atgriezās izskatīties pēc 40 gadiem, ar citu kājas izmēru, aizmirsis krievu valodu. Fakts: Knellera portrets tapis Anglijā 1698. gadā, Natjē 1717. gadā. Kas notiek ar cilvēku 19 gados, katrs var spriest pats.")
+
+S("portrait", img="evdokia", title="Atgriežas, un sievu uzreiz uz klosteri",
+  text="Jevdokija Lopuhina, 1698. Pirms tam viņš rakstīja, ka ilgojas.", credit="Nezināms autors, 18. gs.",
+  notes="Fakts: 1698. gadā Pēteris piespiež Jevdokiju iet klosterī. Konspirologi: īstais Pēteris to nekad nebūtu darījis.")
+
+S("pair", a=("menshikov", "Aleksandrs Menšikovs"), b=("newton", "Īzaks Ņūtons"),
+  title="1714: Menšikovs kļūst par Londonas Karaliskās biedrības biedru",
+  text="Vēstuli paraksta Ņūtons. Par ko? Konspirologi zina.",
+  credit="Nezināms autors (Metropolitēna muzejs, CC0); G. Knellers, 1689",
+  notes="Fakts: Menšikovu tiešām 1714. gadā uzņēma Karaliskajā biedrībā, un vēstuli parakstīja Ņūtons kā prezidents. Poperečnija versija: Menšikovs vadīja dubultnieku Eiropas slepenās ložas uzdevumā.")
+
+S("portrait", img="ironmask", title="1698: Bastīlijā ieved ieslodzīto maskā",
+  text="Tas pats gads, kad Pēteris atgriežas. Konspirologi: tas ir īstais Pēteris. Atcerieties šo masku.",
+  credit="Š. Laplants pēc A. de Nēvila",
+  notes="Fakts: ieslodzītais ar masku (melna samta, nevis dzelzs) Bastīlijā nonāk 1698. gada septembrī. Kurš par viņu uzrakstīja romānu, atklāsim vēlāk (Dimā, „Vikonts de Braželons”, 1847–1850).")
+
+S("portrait", img="gannibal", title="Pētera audzēknis Ābrams Hanibals",
+  text="Dzimis Āfrikā, bērnībā atvests pie Pētera I. Beidz kā ģenerālanšefs. Un viņa mazmazdēls ir… Saša.",
+  credit="A. Hanibala krūšutēls Petrovskā (foto: Ludushka, CC BY-SA 3.0)",
+  notes=ORIG[3] + " Māte Nadežda Hanibala (1775–1836) ir Hanibala mazmeita. Poperečnijs: tieši tāpēc Puškins no paša sākuma zināja, ka Pēteri nomainīja. Par vecvectēvu Saša sāk romānu „Pētera Lielā moris”. Nepabeidz. Pazīstama sajūta.")
+
 S("number", n="20", text="gadu vecumā viņš pabeidz „Ruslanu un Ludmilu”.\nKo 20 gados izdarīji tu? Tieši tā. Turpinām.",
   img="ruslan_cover", credit="Pirmā izdevuma titullapa, 1820", notes=ORIG[1])
 
@@ -220,11 +248,6 @@ S("portrait", img="tropinin", title="Draugiem vienkārši Saša",
 S("full", img="lyceum", title="Carskoje Selo licejs, 1811–1817",
   text="Impērijas elites inkubators. Iesauka licejā: „Francūzis”. Atcerieties šo.", credit="Licejs 1820. gados",
   notes="Franciski Saša runā kopš bērnības, licejā iesauka „Francūzis”. Tas vēl noderēs.")
-
-S("portrait", img="gannibal", title="Vecvectēvs Ābrams Hanibals",
-  text="Dzimis Āfrikā, bērnībā atvests uz Krieviju pie Pētera I. Beidz kā ģenerālanšefs. LinkedIn raudātu.",
-  credit="A. Hanibala krūšutēls Petrovskā (foto: Ludushka, CC BY-SA 3.0)",
-  notes=ORIG[3] + " Māte Nadežda Hanibala (1775–1836) ir Hanibala mazmeita. Par vecvectēvu Saša sāk romānu „Pētera Lielā moris”. Nepabeidz. Pazīstama sajūta.")
 
 S("word", text="Pēterburga, 1817–1820.\nDarbs ir. Strādāt nav kad.",
   notes=ORIG[4] + " Norīkots Ārlietu kolēģijā. „Zaļā lampa”: literatūras pulciņš, oficiāli dzeja, faktiski dzīres ar programmu. 1820. gada maijā Sašu „pārceļ” uz dienvidiem.")
@@ -294,6 +317,11 @@ S("list", title="Ja tā bija izrāde, Saša ir ģēnijs",
         ("Eiropa", "beidzot vaļā")],
   note="Katra rinda ir dokumentēts fakts. Virsraksts ir pieņēmums. Mēs tikai uzdodam jautājumus.", notes=ORIG[16])
 
+S("portrait", img="pushkin_drawing", title="Puškins, cara aģents",
+  text="Trimdas ir aizsegs. Kurš vēl runā franciski kā dzimtajā valodā un prot rakstīt romānus?",
+  credit="A. Puškina zīmējums manuskriptā",
+  notes="Poperečnija versija: dumpinieka tēls bija kopīgi ar Nikolaju I izdomāts, lai izskaidrotu prombūtni. Īstenībā Saša bija misijās.")
+
 S("full", img="dumas_nadar", title="Tikmēr Parīzē…", text="Arī Aleksandrs. Arī sprogains. Arī parādos.",
   credit="Nadārs, 1855", dark=True, side="right", pos="50% 12%", notes=ORIG[17])
 
@@ -321,41 +349,16 @@ S("full", img="chateau_if", title="Izbēg no cietokšņa mirušā vietā",
   credit="If cietoksnis (foto: Marian78ro, CC BY-SA 4.0)",
   notes="Poperečnijs: Puškins romānā vienkārši apraksta, kā pats aizlaidās, izliekoties par mirušu.")
 
-S("word", text="Bet tas vēl nav viss.", sub="Bonuss no tās pašas sērijas: Pēteris I", dark=True,
-  notes="Iedvesma: Daņila Poperečnija „Реальная история” (2016–2017). Viņa Puškina sērija sākas ar Pēteri I.")
-
-S("pair", a=("peter_young", "Pēteris I, 1698"), b=("peter_old", "Pēteris I, 1717"),
-  title="Aizbrauc uz Eiropu. Atgriežas kāds cits.",
-  credit="G. Knellers, 1698; Ž.-M. Natjē, 1717",
-  notes="Lielā sūtniecība 1697–1698. Konspirologi: aizbrauca jauns, gudrs patriots, atgriezās izskatīties pēc 40 gadiem, ar citu kājas izmēru, aizmirsis krievu valodu. Fakts: Knellera portrets tapis Anglijā 1698. gadā, Natjē 1717. gadā. Kas notiek ar cilvēku 19 gados, katrs var spriest pats.")
-
-S("portrait", img="evdokia", title="Atgriežas, un sievu uzreiz uz klosteri",
-  text="Jevdokija Lopuhina, 1698. Pirms tam viņš rakstīja, ka ilgojas.", credit="Nezināms autors, 18. gs.",
-  notes="Fakts: 1698. gadā Pēteris piespiež Jevdokiju iet klosterī. Konspirologi: īstais Pēteris to nekad nebūtu darījis.")
-
-S("pair", a=("menshikov", "Aleksandrs Menšikovs"), b=("newton", "Īzaks Ņūtons"),
-  title="1714: Menšikovs kļūst par Londonas Karaliskās biedrības biedru",
-  text="Vēstuli paraksta Ņūtons. Par ko? Konspirologi zina.",
-  credit="Nezināms autors (Metropolitēna muzejs, CC0); G. Knellers, 1689",
-  notes="Fakts: Menšikovu tiešām 1714. gadā uzņēma Karaliskajā biedrībā, un vēstuli parakstīja Ņūtons kā prezidents. Poperečnija versija: Menšikovs vadīja dubultnieku Eiropas slepenās ložas uzdevumā.")
-
-S("portrait", img="ironmask", title="1698: Bastīlijā ieved ieslodzīto maskā",
-  text="Tas pats gads. Un kurš uzrakstīja romānu par Dzelzs masku? Dimā.",
-  credit="Š. Laplants pēc A. de Nēvila",
-  notes="Fakts: ieslodzītais ar masku (melna samta, nevis dzelzs) Bastīlijā nonāk 1698. gada septembrī. Dimā viņu iepin romānā „Vikonts de Braželons” (1847–1850). Konspirologi: tas ir īstais Pēteris I, un Puškins-Dimā ar romānu novērš uzmanību.")
-
 S("chain", title="Viss savienojas", html=chain_html(),
   notes="Šeit lēnām savelc visu kopā. Poperečnija loģika: Puškins zina par Pētera nomaiņu, strādā caram, un kā Dimā raksta par masku tā, lai visi domātu par karaļa dvīni.")
-
-S("portrait", img="pushkin_drawing", title="Puškins, cara aģents",
-  text="Trimdas ir aizsegs. Kurš vēl runā franciski kā dzimtajā valodā un prot rakstīt romānus?",
-  credit="A. Puškina zīmējums manuskriptā",
-  notes="Poperečnija versija: dumpinieka tēls bija kopīgi ar Nikolaju I izdomāts, lai izskaidrotu prombūtni. Īstenībā Saša bija misijās.")
 
 S("portrait", img="pushkin_doodle", title="1840: Dimā raksta par dekabristiem",
   text="„Paukošanas skolotājs”. Detaļas kā cilvēkam, kurš pats tur bijis. Nikolajs I grāmatu aizliedz.",
   credit="A. Puškina zīmējumi manuskriptā",
   notes=ORIG[20] + " Puškina liceja draugi Puščins un Kihelbekers bija dekabristi.")
+
+S("number", n="1839", text="gadā izgudro dagerotipu. Puškina fotogrāfiju nav.\nĻoti ērti.",
+  notes="Poperečnijs: fotogrāfiju nav, DNS nav, pirkstu nospiedumu nav. Ko viņam Parīzē teiks? „Jūs esat līdzīgs Puškina portretam”? „Jā, man visi tā saka.”")
 
 S("salon", main="caucase", other="map_dumas", title="1855: mirst Nikolajs I. 1858: Dimā brauc uz Krieviju",
   text="„Pirmo reizi”. Pēterburga, Maskava, Volga, Kaukāzs. Tiflisas pirtis, kuras Puškins slavēja 1829. gadā.",
@@ -378,8 +381,8 @@ S("salon", main="musketeers", other="ruslan_cover", title="Lasīju abus. Tā ir 
   credit="Ž. Ijuo pēc M. Leluāra, „Trīs musketieri”; „Ruslans un Ludmila”, 1820", other_alt="Ruslans un Ludmila",
   notes=ORIG[24])
 
-S("number", n="1839", text="gadā izgudro dagerotipu. Puškina fotogrāfiju nav.\nĻoti ērti.",
-  notes="Poperečnijs: fotogrāfiju nav, DNS nav, pirkstu nospiedumu nav. Ko viņam Parīzē teiks? „Jūs esat līdzīgs Puškina portretam”? „Jā, man visi tā saka.”")
+S("word", text="„Saša, tu man vajadzīgs Parīzē.\nTikai šoreiz bez trimdas.”", sub="Nikolajs I, 1837. gads (konspirologu rekonstrukcija)", dark=True,
+  notes="Poperečnija kulminācija: cars piedāvā inscenēt nāvi duelī. Puškins: „Vai varu mirt, aizstāvot sievietes godu? Un pagaidīsim, lai paspēju uzrakstīt dzejoļus ar mājieniem par savu nāvi.” Ideāla aiziešana no laulības ar attaisnojumu „esmu vajadzīgs valstij”. Kāpēc neviens par to nerunā? Puškins ir tautas dārgums, neviens neriskēs.")
 
 S("word", text="Faktu pārbaude", dark=True, sub="Sliktā ziņa: Saša tomēr nomira")
 
